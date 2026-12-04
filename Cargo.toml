@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["core"]
+members = ["core", "packages/rust"]
 
 [workspace.package]
 version = "0.1.0"
@@ -11,6 +11,9 @@ repository = "https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Libr
 authors = ["pqckit contributors"]
 keywords = ["post-quantum", "cryptography", "ml-kem", "ml-dsa", "slh-dsa"]
 categories = ["cryptography"]
+
+[workspace.dependencies]
+pqckit-core = { path = "core", version = "0.1.0" }
 
 [profile.release]
 opt-level = 3
