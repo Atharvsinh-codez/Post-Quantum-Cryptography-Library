@@ -1,0 +1,17 @@
+target/
+node_modules/
+dist/
+*.tgz
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+*.so
+*.dylib
+*.dll
+*.pyd
+.pytest_cache/
+.next/
+.DS_Store
+packages/javascript/src/generated/
+packages/wasm/pkg/
