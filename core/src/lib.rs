@@ -29,6 +29,7 @@
 #![warn(missing_docs)]
 
 mod algorithm;
+pub mod bindings;
 pub mod encoding;
 mod envelope;
 mod error;

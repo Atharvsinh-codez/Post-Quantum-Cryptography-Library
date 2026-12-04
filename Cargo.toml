@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["core", "packages/rust"]
+members = ["core", "packages/rust", "packages/wasm"]
 
 [workspace.package]
 version = "0.1.0"
@@ -21,3 +21,8 @@ lto = true
 codegen-units = 1
 panic = "abort"
 strip = true
+# Used for the WebAssembly build. Symbols are kept so wasm-bindgen can read the target-features
+# section; it removes names and debug data itself.
+[profile.wasm]
+inherits = "release"
+strip = false

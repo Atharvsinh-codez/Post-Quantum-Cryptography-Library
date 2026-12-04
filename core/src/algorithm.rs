@@ -84,6 +84,22 @@ impl KemAlgorithm {
     pub const fn is_hybrid(self) -> bool {
         matches!(self, Self::XWing)
     }
+
+    /// The specification that defines the algorithm.
+    pub const fn standard(self) -> &'static str {
+        match self {
+            Self::MlKem768 | Self::MlKem1024 => "FIPS 203",
+            Self::XWing => "draft-connolly-cfrg-xwing-kem",
+        }
+    }
+
+    /// NIST security category of the post-quantum component.
+    pub const fn security_category(self) -> u8 {
+        match self {
+            Self::MlKem768 | Self::XWing => 3,
+            Self::MlKem1024 => 5,
+        }
+    }
 }
 
 impl fmt::Display for KemAlgorithm {
@@ -178,6 +194,30 @@ impl SignatureAlgorithm {
     /// True for the hash-based SLH-DSA family (FIPS 205).
     pub const fn is_hash_based(self) -> bool {
         !matches!(self, Self::MlDsa44 | Self::MlDsa65 | Self::MlDsa87)
+    }
+
+    /// The specification that defines the algorithm.
+    pub const fn standard(self) -> &'static str {
+        if self.is_hash_based() {
+            "FIPS 205"
+        } else {
+            "FIPS 204"
+        }
+    }
+
+    /// NIST security category.
+    pub const fn security_category(self) -> u8 {
+        match self {
+            Self::MlDsa44 => 2,
+            Self::MlDsa65 => 3,
+            Self::MlDsa87 => 5,
+            // SLH-DSA: derived from the hash output size n (16, 24 or 32 bytes).
+            _ => match self.public_key_len() {
+                32 => 1,
+                48 => 3,
+                _ => 5,
+            },
+        }
     }
 }
 

@@ -1,0 +1,82 @@
+{
+  "name": "pqckit",
+  "version": "0.1.0",
+  "description": "Post-quantum cryptography for every project: ML-KEM, ML-DSA and SLH-DSA behind a simple, secure-by-default API. Works in Node.js and browsers.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library.git",
+    "directory": "packages/javascript"
+  },
+  "homepage": "https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library#readme",
+  "bugs": "https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/issues",
+  "keywords": [
+    "post-quantum",
+    "pqc",
+    "cryptography",
+    "ml-kem",
+    "ml-dsa",
+    "slh-dsa",
+    "kyber",
+    "dilithium",
+    "sphincs",
+    "fips-203",
+    "fips-204",
+    "fips-205",
+    "hpke",
+    "encryption",
+    "signature",
+    "wasm"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/node.cjs",
+  "module": "./dist/node.js",
+  "browser": "./dist/browser.js",
+  "types": "./dist/node.d.ts",
+  "exports": {
+    ".": {
+      "browser": {
+        "types": "./dist/browser.d.ts",
+        "default": "./dist/browser.js"
+      },
+      "node": {
+        "import": {
+          "types": "./dist/node.d.ts",
+          "default": "./dist/node.js"
+        },
+        "require": {
+          "types": "./dist/node.d.cts",
+          "default": "./dist/node.cjs"
+        }
+      },
+      "default": {
+        "types": "./dist/browser.d.ts",
+        "default": "./dist/browser.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build:wasm": "node scripts/build-wasm.mjs",
+    "build:js": "tsup",
+    "build": "npm run build:wasm && npm run build:js",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "prepack": "node scripts/prepack.mjs"
+  },
+  "devDependencies": {
+    "@noble/post-quantum": "^0.5.2",
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  }
+}
