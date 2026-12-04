@@ -17,6 +17,8 @@ Key facts for code generation:
 ## Docs
 
 - [README](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/README.md): overview, maturity, install, quick starts
+- [Guide](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/docs/guide.md): add post-quantum encryption to an existing project step by step, recipes, production checklist
+- [Learn](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/docs/learn.md): introduction for students with runnable labs, learning path, project ideas
 - [API reference](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/docs/api.md): every operation with JavaScript and Python signatures, errors, names in each language
 - [Algorithms](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/docs/algorithms.md): parameter sets, sizes, how to choose
 - [Formats](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/docs/formats.md): byte layouts of keys, ciphertexts, signatures

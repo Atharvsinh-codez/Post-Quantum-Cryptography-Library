@@ -7,11 +7,28 @@ Source: https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit
 
 <!-- file: README.md -->
 
-# pqckit
+<h1 align="center">pqckit</h1>
 
-Post-quantum cryptography for every developer, every agent, and every project.
+<p align="center"><b>Post-quantum cryptography for every developer, every agent, and every project.</b></p>
 
-pqckit gives you post-quantum encryption and signatures behind one small API that is the same in every language:
+<p align="center">
+  <a href="https://www.npmjs.com/package/@pqckit/core"><img src="https://img.shields.io/npm/v/%40pqckit%2Fcore?label=npm" alt="npm version"></a>
+  <a href="https://pypi.org/project/pqckit/"><img src="https://img.shields.io/pypi/v/pqckit?label=PyPI" alt="PyPI version"></a>
+  <a href="https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/actions/workflows/ci.yml"><img src="https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache 2.0 license"></a>
+</p>
+
+<p align="center">
+  <a href="docs/guide.md"><b>Add it to your project</b></a> ·
+  <a href="docs/learn.md"><b>Learn how it works</b></a> ·
+  <a href="docs/api.md">API</a> ·
+  <a href="examples">Examples</a> ·
+  <a href="skills/add-post-quantum-cryptography">Agent skill</a>
+</p>
+
+In 1994, Peter Shor proved that a quantum computer can break RSA and elliptic-curve cryptography, which protect almost everything online. Attackers do not need that machine today. They can save your encrypted data now and decrypt it later.
+
+pqckit lets you protect your data against that today, in three lines that are the same in every language:
 
 ```js
 const keys = await PQC.generateKeyPair();
@@ -25,6 +42,8 @@ It uses the NIST standards ML-KEM (FIPS 203), ML-DSA (FIPS 204), and SLH-DSA (FI
 
 ## Contents
 
+- [Add post-quantum encryption to your project](#add-post-quantum-encryption-to-your-project)
+- [Students and learners](#students-and-learners)
 - [Why](#why)
 - [Platforms and maturity](#platforms-and-maturity)
 - [Install](#install)
@@ -37,6 +56,65 @@ It uses the NIST standards ML-KEM (FIPS 203), ML-DSA (FIPS 204), and SLH-DSA (FI
 - [Limitations](#limitations)
 - [For AI agents](#for-ai-agents)
 - [Contributing, security, license](#contributing)
+
+## Add post-quantum encryption to your project
+
+There are two ways. Both take a few minutes. The full walkthrough, with recipes for databases, browsers, webhooks, files, and existing RSA data, is in **[docs/guide.md](docs/guide.md)**.
+
+### Way 1: ask your coding agent
+
+pqckit ships an agent skill, **Add-Post-Quantum-Cryptography**, for Claude Code, Codex, Cursor, GitHub Copilot, Factory Droid, and any tool that reads Agent Skills.
+
+```sh
+git clone --depth 1 https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit /tmp/pqckit
+mkdir -p .claude/skills && cp -R /tmp/pqckit/skills/add-post-quantum-cryptography .claude/skills/
+```
+
+Then say what you want:
+
+> Add post-quantum encryption to the messages in this app.
+
+The agent finds the right places, adds pqckit with real library calls, keeps private keys on the server, and reports what is and is not protected. Paths for other tools are in the [skill README](skills/add-post-quantum-cryptography/README.md).
+
+### Way 2: three steps by hand
+
+**1. Install**
+
+```sh
+npm install @pqckit/core     # JavaScript / TypeScript
+pip install pqckit           # Python
+```
+
+**2. Create your keys once**, and store the private key as a server-side secret (an environment variable or a secret manager):
+
+```sh
+node --input-type=module -e 'import { PQC } from "@pqckit/core"; const k = await PQC.generateKeyPair(); console.log("PQC_PUBLIC_KEY=" + k.publicKey + "\nPQC_PRIVATE_KEY=" + k.privateKey);'
+```
+
+**3. Encrypt with the public key, decrypt with the private key**
+
+```js
+import { PQC } from "@pqckit/core";
+
+// Anywhere: the browser, a mobile app, another service. The public key is safe to share.
+const encrypted = await PQC.encrypt("card ending 4242", process.env.PQC_PUBLIC_KEY, { context: "payments/v1" });
+
+// Only on your server, where the private key lives.
+const decrypted = await PQC.decrypt(encrypted, process.env.PQC_PRIVATE_KEY, { context: "payments/v1" });
+```
+
+`encrypted` is a plain string starting with `pqct_`. Save it in your database, send it in JSON, or put it in a file.
+
+| You want to | Read |
+| --- | --- |
+| Encrypt database fields, browser-to-server data, or files | [docs/guide.md](docs/guide.md#recipes) |
+| Sign webhooks, API responses, or releases | [docs/guide.md](docs/guide.md#sign-and-verify) |
+| Replace RSA, ECDH, ECDSA, or EdDSA in existing code | [docs/migration](docs/migration/README.md) |
+| Start from a working app | [examples](#examples): Next.js, React, Express, FastAPI, Flask, Django, Tauri |
+
+## Students and learners
+
+New to post-quantum cryptography? **[docs/learn.md](docs/learn.md)** explains the problem in plain words and has seven short labs you can run on your laptop with the real algorithms: encrypt a message, watch tampering get detected, sign something, see what a KEM does, and compare key sizes. It ends with a learning path, project ideas, and questions to test yourself. Teachers are welcome to use it in courses.
 
 ## Why
 
@@ -226,6 +304,8 @@ Working, tested examples in [`examples/`](examples):
 
 ## Documentation
 
+- [Add post-quantum encryption to your project](docs/guide.md): step by step, with recipes and a production checklist
+- [Learn post-quantum cryptography](docs/learn.md): for students and newcomers, with hands-on labs
 - [API reference](docs/api.md)
 - [Algorithms and sizes](docs/algorithms.md)
 - [Wire formats](docs/formats.md)
@@ -264,7 +344,7 @@ Encryption is HPKE base mode (RFC 9180) with the KEM identifiers from draft-ietf
 - [AGENTS.md](AGENTS.md): how to work in this repository.
 - [llms.txt](llms.txt) and [llms-full.txt](llms-full.txt): the library summarized for language models.
 - [context.txt](context.txt) and [rlm.txt](rlm.txt): compact context for agents adding pqckit to a project.
-- [Add-Post-Quantum-Cryptography skill](skills/add-post-quantum-cryptography): an agent skill for Claude Code, Codex, Cursor, and GitHub Copilot that adds pqckit to an existing project.
+- [Add-Post-Quantum-Cryptography skill](skills/add-post-quantum-cryptography): an agent skill for Claude Code, Codex, Cursor, GitHub Copilot, and Factory Droid that adds pqckit to an existing project.
 
 ## Contributing
 
@@ -273,6 +353,698 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately as desc
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE).
+
+
+<!-- file: docs/guide.md -->
+
+# Add post-quantum encryption to your project
+
+This guide takes an existing app and makes its sensitive data safe against a future quantum computer. It takes about ten minutes for a first working version.
+
+You do not need to know any cryptography to follow it. If you want to understand what is happening underneath, read [Learn post-quantum cryptography](learn.md) afterwards.
+
+> pqckit is version 0.1.0 and has not had an independent security audit. Read [security.md](security.md) before you rely on it for production data.
+
+## Contents
+
+- [The short version](#the-short-version)
+- [What to protect first](#what-to-protect-first)
+- [Way 1: let your coding agent do it](#way-1-let-your-coding-agent-do-it)
+- [Way 2: do it by hand](#way-2-do-it-by-hand)
+- [Recipes](#recipes)
+- [Moving existing data](#moving-existing-data)
+- [Check your sizes](#check-your-sizes)
+- [Test it](#test-it)
+- [Checklist before production](#checklist-before-production)
+- [What this does not do](#what-this-does-not-do)
+
+## The short version
+
+```sh
+npm install @pqckit/core     # or: pip install pqckit
+```
+
+```js
+import { PQC } from "@pqckit/core";
+
+const keys = await PQC.generateKeyPair();                           // once; store the private key as a secret
+const encrypted = await PQC.encrypt("secret", keys.publicKey);      // anywhere, with the public key
+const decrypted = await PQC.decrypt(encrypted, keys.privateKey);    // only where the private key lives
+console.log(decrypted);                                             // "secret"
+```
+
+That is the whole idea. The rest of this guide is about where the keys live and which data to protect.
+
+## What to protect first
+
+A quantum computer breaks RSA, ECDH, ECDSA, and EdDSA. It does not break AES-256, SHA-256, HMAC, or password hashing. So you only need to change the places where your app uses public-key cryptography, or where it should but stores plain text today.
+
+| Your app has | Risk | Do this |
+| --- | --- | --- |
+| Sensitive fields in a database (tokens, health data, messages, documents) | Stolen today, decrypted later | [Encrypt a field before you save it](#encrypt-a-field-before-you-save-it) |
+| Data sent from the browser or a mobile app that the server must keep private for years | Recorded in transit today, decrypted later | [Encrypt in the browser, decrypt on the server](#encrypt-in-the-browser-decrypt-on-the-server) |
+| RSA or ECDH in your own code | Broken by a quantum computer | [Migration guides](migration/README.md) |
+| Webhooks, API responses, releases, or tokens signed with RSA, ECDSA, or Ed25519 | Forged once a quantum computer exists | [Sign and verify](#sign-and-verify) |
+| Uploaded files and backups | Stolen today, decrypted later | [Encrypt files](#encrypt-files) |
+| HTTPS | Handled by your TLS stack, not by pqckit | [TLS vs. application-layer encryption](migration/tls.md) |
+
+Start with the data that must stay secret the longest.
+
+## Way 1: let your coding agent do it
+
+pqckit ships an agent skill called **Add-Post-Quantum-Cryptography**. It teaches a coding agent to find the right places in your project, add pqckit with real library calls, keep private keys on the server, and tell you honestly what is and is not protected.
+
+1. Copy the skill into your project (this example is for Claude Code; the paths for Codex, Cursor, GitHub Copilot, Factory Droid, and others are in the [skill README](../skills/add-post-quantum-cryptography/README.md)):
+
+   ```sh
+   git clone --depth 1 https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit /tmp/pqckit
+   mkdir -p .claude/skills && cp -R /tmp/pqckit/skills/add-post-quantum-cryptography .claude/skills/
+   ```
+
+2. Start a new session and ask in plain words:
+
+   - "Add post-quantum encryption to the messages in this app."
+   - "Replace our RSA field encryption with post-quantum encryption and migrate existing rows."
+   - "Sign our webhooks with ML-DSA and verify them in the receiver."
+
+3. Read what the agent reports: what changed, where the keys live, and what you must set in production.
+
+If your tool has no skill support, point the agent at [`context.txt`](../context.txt) or [`llms.txt`](../llms.txt) instead.
+
+## Way 2: do it by hand
+
+### Step 1: install
+
+```sh
+npm install @pqckit/core     # JavaScript and TypeScript: Node.js 18+, browsers, Next.js, Electron, Tauri
+pip install pqckit           # Python 3.9+
+```
+
+Rust, Swift, Kotlin, and C are built from source for now. See [platforms.md](platforms.md).
+
+### Step 2: create your keys, once
+
+An encryption key pair has two halves. The public key (`pqpk_...`) encrypts and can be shared with anyone. The private key (`pqsk_...`) decrypts and is a secret.
+
+Run one of these in your project folder. Each prints two lines you can put in your `.env` file or your secret manager:
+
+```sh
+node --input-type=module -e 'import { PQC } from "@pqckit/core"; const k = await PQC.generateKeyPair(); console.log("PQC_PUBLIC_KEY=" + k.publicKey + "\nPQC_PRIVATE_KEY=" + k.privateKey);'
+```
+
+```sh
+python -c 'from pqckit import PQC; pk, sk = PQC.generate_key_pair(); print(f"PQC_PUBLIC_KEY={pk}\nPQC_PRIVATE_KEY={sk}")'
+```
+
+### Step 3: store the private key like a password
+
+- Put it in a server-side environment variable or a secret manager.
+- Never commit it, never log it, never send it to the browser. In Next.js, never use a `NEXT_PUBLIC_` name for it.
+- Back it up. If you lose an encryption private key, the data encrypted to it is gone.
+
+Where to keep keys on servers, desktops, iOS, and Android: [key-management.md](key-management.md).
+
+### Step 4: encrypt and decrypt
+
+Pick the recipe below that matches your app.
+
+## Recipes
+
+Every recipe uses real library calls. The JavaScript and Python blocks run as written.
+
+### Encrypt a field before you save it
+
+Encrypt on the way into the database, decrypt on the way out. The `context` ties the ciphertext to its purpose, so a value copied into another column or another user's row will not decrypt.
+
+```js
+import { PQC } from "@pqckit/core";
+
+// In your app these come from process.env.PQC_PUBLIC_KEY and process.env.PQC_PRIVATE_KEY.
+const { publicKey, privateKey } = await PQC.generateKeyPair();
+
+const userId = "user_42";
+const context = `users/${userId}/notes/v1`;
+
+const stored = await PQC.encrypt("My private note", publicKey, { context });   // save this string
+const note = await PQC.decrypt(stored, privateKey, { context });               // read it back
+
+console.log(stored.slice(0, 5), note);   // pqct_ My private note
+```
+
+```python
+from pqckit import PQC
+
+# In your app these come from os.environ["PQC_PUBLIC_KEY"] and os.environ["PQC_PRIVATE_KEY"].
+public_key, private_key = PQC.generate_key_pair()
+
+user_id = "user_42"
+context = f"users/{user_id}/notes/v1"
+
+stored = PQC.encrypt("My private note", public_key, context=context)   # save this string
+note = PQC.decrypt(stored, private_key, context=context)               # read it back
+
+print(stored[:5], note)   # pqct_ My private note
+```
+
+For objects, use `encryptJSON` and `decryptJSON` (`encrypt_json` and `decrypt_json` in Python). The ciphertext is text, so it fits a `TEXT` column; see [Check your sizes](#check-your-sizes).
+
+### Encrypt in the browser, decrypt on the server
+
+The browser only ever has the public key. The data is encrypted before it leaves the page, and only your server can read it.
+
+```ts
+// Client component (browser). The public key is safe to ship in your bundle.
+import { PQC } from "@pqckit/core";
+
+const SERVER_PUBLIC_KEY = "pqpk_...";   // the value of PQC_PUBLIC_KEY
+
+export async function sendMessage(text: string) {
+  const body = await PQC.encrypt(text, SERVER_PUBLIC_KEY, { context: "messages/v1" });
+  await fetch("/api/messages", { method: "POST", body });
+}
+```
+
+```ts
+// Route handler (server). Only this side has the private key.
+import { PQC } from "@pqckit/core";
+
+export async function POST(request: Request) {
+  const text = await PQC.decrypt(await request.text(), process.env.PQC_PRIVATE_KEY!, { context: "messages/v1" });
+  // save or process `text`
+  return Response.json({ ok: true });
+}
+```
+
+Put the public key inside the client, as above, instead of fetching it at runtime. If you must fetch it, compare its fingerprint with a known value first (`PQC.inspectKey(key)`), or an attacker who can change it in transit can read everything.
+
+Keep HTTPS on. pqckit protects the message; TLS protects the connection, the cookies, and the headers.
+
+Full working apps: [Next.js](../examples/nextjs), [React](../examples/react), [Express](../examples/express), [FastAPI](../examples/fastapi), [Flask](../examples/flask), [Django](../examples/django), [Tauri](../examples/tauri).
+
+### Sign and verify
+
+Signing proves who made something and that it was not changed. It uses a separate key pair: the private key signs, the public key verifies.
+
+```js
+import { PQC } from "@pqckit/core";
+
+const signer = await PQC.generateSigningKeyPair();   // once; keep signer.privateKey secret
+
+const payload = JSON.stringify({ event: "invoice.paid", id: 1042 });
+const signature = await PQC.sign(payload, signer.privateKey, { context: "webhooks/v1" });
+
+// The receiver has only the public key.
+const ok = await PQC.verify(payload, signature, signer.publicKey, { context: "webhooks/v1" });
+const tampered = await PQC.verify(payload + " ", signature, signer.publicKey, { context: "webhooks/v1" });
+
+console.log(ok, tampered);   // true false
+```
+
+```python
+from pqckit import PQC
+
+public_key, private_key = PQC.generate_signing_key_pair()   # once; keep private_key secret
+
+payload = '{"event": "invoice.paid", "id": 1042}'
+signature = PQC.sign(payload, private_key, context="webhooks/v1")
+
+ok = PQC.verify(payload, signature, public_key, context="webhooks/v1")
+tampered = PQC.verify(payload + " ", signature, public_key, context="webhooks/v1")
+
+print(ok, tampered)   # True False
+```
+
+A default signature is about 4,400 characters of text. That is too big for a cookie and close to the header limit of many servers, so send signatures in the body.
+
+### Encrypt files
+
+Files are streamed in 64 KiB chunks, so a large file does not need to fit in memory. A decrypted file is only written if every chunk is authentic.
+
+```python
+import os, tempfile
+from pqckit import PQC
+
+public_key, private_key = PQC.generate_key_pair()
+folder = tempfile.mkdtemp()
+plain, locked, opened = (os.path.join(folder, name) for name in ("report.txt", "report.txt.pqc", "report.out.txt"))
+
+with open(plain, "w") as f:
+    f.write("quarterly numbers")
+
+PQC.encrypt_file(plain, locked, public_key)
+PQC.decrypt_file(locked, opened, private_key)
+
+print(open(opened).read())   # quarterly numbers
+```
+
+In Node.js the same calls are `PQC.encryptFile` and `PQC.decryptFile`. In the browser, use `PQC.encryptStream` with a `File` or `Blob`; see [api.md](api.md#encryptstream--decryptstream-javascript).
+
+### Agree on a shared secret (replaces ECDH)
+
+Use this when two sides need a session key, for example for a chat or a custom protocol. One side wraps a fresh secret for the other side's public key; both end up with the same 32 bytes.
+
+```js
+import { PQC } from "@pqckit/core";
+
+const bob = await PQC.generateKeyPair();
+
+// Alice
+const { sharedSecret, ciphertext } = await PQC.encapsulate(bob.publicKey);   // send `ciphertext` to Bob
+const aliceKey = await PQC.deriveKey(sharedSecret, { info: "chat/v1" });
+const message = await PQC.symmetricEncrypt("hello Bob", aliceKey);
+
+// Bob
+const bobKey = await PQC.deriveKey(await PQC.decapsulate(ciphertext, bob.privateKey), { info: "chat/v1" });
+const text = new TextDecoder().decode(await PQC.symmetricDecrypt(message, bobKey));
+
+console.log(text);   // hello Bob
+```
+
+More detail, including authentication: [migration/ecdh.md](migration/ecdh.md).
+
+## Moving existing data
+
+If you already have RSA-encrypted or plain values in your database, you do not need a big-bang migration. pqckit ciphertexts start with `pqct_`, so old and new values can share a column.
+
+1. **Write new, read both.** Encrypt everything new with pqckit. When reading, check the prefix:
+
+   ```python
+   from pqckit import PQC
+
+   public_key, private_key = PQC.generate_key_pair()
+
+   def decrypt_legacy(value):
+       return value   # your existing RSA or plain-text path goes here
+
+   def read_field(value):
+       if value.startswith("pqct_"):
+           return PQC.decrypt(value, private_key)
+       return decrypt_legacy(value)
+
+   print(read_field(PQC.encrypt("new row", public_key)), "|", read_field("old row"))   # new row | old row
+   ```
+
+2. **Re-encrypt in the background.** Walk the old rows, decrypt with the old path, encrypt with pqckit, save.
+3. **Remove the old path** when no old rows are left.
+
+Step-by-step guides: [from RSA](migration/rsa.md), [from ECDH or X25519](migration/ecdh.md), [from ECDSA or EdDSA](migration/ecdsa-eddsa.md).
+
+## Check your sizes
+
+Post-quantum keys, ciphertexts, and signatures are larger than the classical ones. This is the most common surprise.
+
+| Thing | Size with the defaults |
+| --- | --- |
+| Public key (text) | 1,592 characters |
+| Private key (text) | 99 characters |
+| Encrypted short message (text) | about 1,500 characters, plus 4/3 of the message length |
+| Signature (text) | about 4,400 characters |
+
+So: use `TEXT` columns instead of `VARCHAR(255)`, keep ciphertexts and signatures out of cookies (4 KB limit) and URLs, and send them in the request body instead of a header (many servers limit headers to about 8 KB).
+
+Exact numbers for every algorithm: [algorithms.md](algorithms.md).
+
+## Test it
+
+Add one round-trip test and one failure test. A wrong key, a wrong context, or a changed ciphertext must fail, and it fails with a `PQCError` whose `code` is `DECRYPTION_FAILED`.
+
+```python
+from pqckit import PQC, PQCError
+
+public_key, private_key = PQC.generate_key_pair()
+_, other_private_key = PQC.generate_key_pair()
+
+encrypted = PQC.encrypt("secret", public_key, context="test/v1")
+assert PQC.decrypt(encrypted, private_key, context="test/v1") == "secret"
+
+for key, context in ((other_private_key, "test/v1"), (private_key, "other/v1")):
+    try:
+        PQC.decrypt(encrypted, key, context=context)
+        raise AssertionError("decryption should have failed")
+    except PQCError as error:
+        assert error.code == "DECRYPTION_FAILED"
+
+print("ok")
+```
+
+Do not replace pqckit with a mock in tests. It is fast enough to call for real, and a mock would hide the size and error behavior you need to see.
+
+## Checklist before production
+
+- [ ] The private key is in a secret manager or a server-side environment variable, and it is backed up.
+- [ ] The private key is not in the repository, the logs, the browser bundle, or any error report.
+- [ ] Clients get the public key from their own bundle, or check its fingerprint.
+- [ ] Every `encrypt` and `sign` call has a `context` that names its purpose.
+- [ ] Database columns, headers, and cookies have room for the larger values.
+- [ ] HTTPS is still on.
+- [ ] You have a plan to rotate keys: [key-management.md](key-management.md).
+- [ ] You have read [security.md](security.md) and accept that pqckit is pre-release and not audited.
+
+## What this does not do
+
+- **It does not replace HTTPS.** pqckit encrypts your data, not your connection. Turn on post-quantum key exchange in your TLS stack separately: [migration/tls.md](migration/tls.md).
+- **`encrypt` does not prove who sent a message.** Anyone with the public key can encrypt. If the receiver needs to know the sender, sign the message too.
+- **`encrypt` has no forward secrecy.** Someone who later steals the private key can read old ciphertexts. Use `encapsulate` with fresh keys per session if you need that.
+- **It does not protect a compromised server.** If an attacker can read your private key, they can read your data.
+
+Next: [API reference](api.md), [algorithms](algorithms.md), [security model](security.md), or [learn how it works](learn.md).
+
+
+<!-- file: docs/learn.md -->
+
+# Learn post-quantum cryptography
+
+A hands-on introduction for students, self-taught developers, and anyone who wants to understand what "post-quantum" means instead of just installing a package.
+
+You need to know a little Python or JavaScript. You do not need to know quantum physics or advanced math. Every lab below runs on your laptop in a few seconds, with real algorithms.
+
+> pqckit is a learning-friendly tool, and it is also version 0.1.0 without an independent audit. Learn with it freely. Read [security.md](security.md) before you protect real data with it.
+
+## Contents
+
+- [The problem in five minutes](#the-problem-in-five-minutes)
+- [The words you will meet](#the-words-you-will-meet)
+- [Set up](#set-up)
+- [Lab 1: your first post-quantum message](#lab-1-your-first-post-quantum-message)
+- [Lab 2: the same message never looks the same twice](#lab-2-the-same-message-never-looks-the-same-twice)
+- [Lab 3: tampering is detected](#lab-3-tampering-is-detected)
+- [Lab 4: signatures](#lab-4-signatures)
+- [Lab 5: what a KEM really does](#lab-5-what-a-kem-really-does)
+- [Lab 6: the price is size](#lab-6-the-price-is-size)
+- [Lab 7: two languages, one format](#lab-7-two-languages-one-format)
+- [How the pieces fit together](#how-the-pieces-fit-together)
+- [A learning path](#a-learning-path)
+- [Project ideas](#project-ideas)
+- [Questions to test yourself](#questions-to-test-yourself)
+- [Contribute](#contribute)
+
+## The problem in five minutes
+
+Almost every secure connection today starts with public-key cryptography: RSA, Diffie-Hellman, or elliptic curves. Their security rests on two math problems that normal computers cannot solve in any reasonable time: factoring very large numbers, and computing discrete logarithms.
+
+In 1994, the mathematician Peter Shor published an algorithm that solves both problems efficiently on a quantum computer. A quantum computer large and reliable enough to run it against real keys does not exist yet. Nobody knows exactly when one will.
+
+That uncertainty is not a reason to wait, for two reasons:
+
+1. **Harvest now, decrypt later.** An attacker can record encrypted traffic or steal encrypted files today and keep them. The day a capable quantum computer exists, everything protected only by RSA or elliptic curves becomes readable. Data that must stay secret for ten years is already at risk.
+2. **Migrations are slow.** Replacing the cryptography inside every app, device, and protocol takes many years.
+
+Not everything breaks. A second quantum algorithm, Grover's (1996), speeds up brute-force search, but only enough to halve the effective key length of symmetric ciphers. AES-256 and SHA-256 stay safe.
+
+| Kind | Examples | Against a quantum computer |
+| --- | --- | --- |
+| Public-key encryption and key exchange | RSA, Diffie-Hellman, ECDH, X25519 | Broken by Shor's algorithm |
+| Digital signatures | RSA, ECDSA, Ed25519 | Broken by Shor's algorithm |
+| Symmetric encryption | AES-256 | Safe |
+| Hashing | SHA-256, SHA-3 | Safe |
+
+**Post-quantum cryptography** is the replacement for the first two rows: public-key algorithms that run on normal computers but rest on math problems that neither normal nor quantum computers are known to solve.
+
+In August 2024, after an eight-year public competition, the US standards body NIST published the first three standards:
+
+| Standard | Name | What it does | Built on |
+| --- | --- | --- | --- |
+| [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final) | ML-KEM (was CRYSTALS-Kyber) | Lets two sides agree on a secret key | Lattices |
+| [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) | ML-DSA (was CRYSTALS-Dilithium) | Digital signatures | Lattices |
+| [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final) | SLH-DSA (was SPHINCS+) | Digital signatures | Hash functions only |
+
+pqckit puts these three behind one small API so you can use them, and experiment with them, without first implementing them.
+
+## The words you will meet
+
+| Word | Plain meaning |
+| --- | --- |
+| Public key | The half of a key pair you can give to anyone. It encrypts, or checks signatures. |
+| Private key | The half you keep secret. It decrypts, or creates signatures. |
+| KEM | Key Encapsulation Mechanism. A way to send someone a fresh random secret that only they can unwrap. ML-KEM is one. |
+| Shared secret | The 32 random bytes both sides hold after a KEM. It becomes the key for fast symmetric encryption. |
+| Symmetric encryption | Encryption where the same key locks and unlocks, such as AES-256-GCM. Fast, and quantum-safe. |
+| Signature | Proof that a message came from the holder of a private key and was not changed. |
+| Lattice | A regular grid of points in hundreds of dimensions. Finding the grid point closest to a slightly "noisy" point is believed to be hard, even for quantum computers. ML-KEM and ML-DSA rely on a version of this problem called Module Learning With Errors. |
+| Hybrid | Using a classical algorithm and a post-quantum one together, so you stay safe if either holds. X-Wing is a hybrid KEM. |
+| Security category | NIST's strength scale from 1 to 5. Category 3, the pqckit default, is roughly as hard to break as AES-192. |
+
+## Set up
+
+```sh
+pip install pqckit              # Python 3.9+
+npm install @pqckit/core        # JavaScript, Node.js 18+
+```
+
+The labs are in Python because it reads easily. Every call has the same name in JavaScript in camelCase (`generate_key_pair` is `generateKeyPair`), and JavaScript calls need `await`. Save each lab as a file and run it, or paste it into a Python prompt.
+
+## Lab 1: your first post-quantum message
+
+Make a key pair, lock a message with the public key, and open it with the private key.
+
+```python
+from pqckit import PQC
+
+public_key, private_key = PQC.generate_key_pair()
+
+encrypted = PQC.encrypt("Hello, future!", public_key)
+decrypted = PQC.decrypt(encrypted, private_key)
+
+print("public key starts with: ", public_key[:16], "... length", len(public_key))
+print("private key length:     ", len(private_key))
+print("ciphertext starts with: ", encrypted[:16], "... length", len(encrypted))
+print("decrypted:              ", decrypted)
+print(PQC.inspect_key(public_key))
+```
+
+**Notice:** the public key is long (1,592 characters) and the private key is short (99). The private key is stored as a small random seed; the full key is rebuilt from it when needed. `inspect_key` tells you the algorithm is ML-KEM-768.
+
+**Try:** `PQC.generate_key_pair("ML-KEM-1024")` and `PQC.generate_key_pair("X-Wing")`. How do the lengths change?
+
+## Lab 2: the same message never looks the same twice
+
+```python
+from pqckit import PQC
+
+public_key, private_key = PQC.generate_key_pair()
+
+first = PQC.encrypt("attack at dawn", public_key)
+second = PQC.encrypt("attack at dawn", public_key)
+
+print("same ciphertext?", first == second)
+print("both decrypt?   ", PQC.decrypt(first, private_key) == PQC.decrypt(second, private_key))
+```
+
+**Notice:** the two ciphertexts differ, yet both decrypt to the same text. Every encryption uses fresh randomness.
+
+**Why it matters:** if equal messages produced equal ciphertexts, an attacker watching the network could tell when you send the same thing twice, and could test guesses by encrypting them with your public key and comparing. Good encryption hides even that.
+
+## Lab 3: tampering is detected
+
+Flip part of a ciphertext, use the wrong key, and see what happens.
+
+```python
+from pqckit import PQC, PQCError
+
+public_key, private_key = PQC.generate_key_pair()
+_, wrong_private_key = PQC.generate_key_pair()
+encrypted = PQC.encrypt("transfer 10 coins to Bob", public_key)
+
+middle = len(encrypted) // 2
+swapped = "A" if encrypted[middle] != "A" else "B"
+modified = encrypted[:middle] + swapped + encrypted[middle + 1:]
+
+for label, ciphertext, key in (("modified ciphertext", modified, private_key), ("wrong key", encrypted, wrong_private_key)):
+    try:
+        PQC.decrypt(ciphertext, key)
+        print(label, "-> decrypted (this should never print)")
+    except PQCError as error:
+        print(label, "->", error.code)
+```
+
+**Notice:** both attempts fail with `DECRYPTION_FAILED`, and the error is identical for both causes on purpose. You never get back a slightly wrong message.
+
+**Why it matters:** this is *authenticated* encryption. Without it, an attacker who cannot read a message could still change it, for example turning "10 coins" into "90 coins".
+
+## Lab 4: signatures
+
+Encryption keeps secrets. Signatures prove who wrote something. They use a different kind of key pair.
+
+```python
+from pqckit import PQC
+
+public_key, private_key = PQC.generate_signing_key_pair()
+
+message = "I, Alice, owe Bob 5 coins."
+signature = PQC.sign(message, private_key)
+
+print("algorithm:        ", PQC.inspect_key(public_key)["algorithm"])
+print("signature length: ", len(signature))
+print("genuine:          ", PQC.verify(message, signature, public_key))
+print("changed message:  ", PQC.verify("I, Alice, owe Bob 500 coins.", signature, public_key))
+print("signed twice, same signature?", PQC.sign(message, private_key) == signature)
+```
+
+**Notice:** changing one character makes verification return `False`. Signing the same message twice gives two different signatures, and both are valid, because signing mixes in fresh randomness.
+
+**Try:** the hash-based standard, with `PQC.generate_signing_key_pair("SLH-DSA-SHA2-128s")`. The public key becomes tiny and the signature becomes much larger and slower to make. That is the trade: SLH-DSA depends only on hash functions, the most cautious assumption there is.
+
+## Lab 5: what a KEM really does
+
+`encrypt` in Lab 1 is not one algorithm. ML-KEM cannot encrypt your message directly. It can only do one thing: deliver a fresh random secret to the owner of a public key. Here is that step on its own.
+
+```python
+from pqckit import PQC
+
+bob_public_key, bob_private_key = PQC.generate_key_pair()
+
+# Alice: wrap a new random secret for Bob.
+alice_secret, wrapped = PQC.encapsulate(bob_public_key)
+
+# Bob: unwrap it.
+bob_secret = PQC.decapsulate(wrapped, bob_private_key)
+
+print("secret length:", len(alice_secret), "bytes")
+print("same secret?  ", alice_secret == bob_secret)
+
+# Now both hold the same key and can use fast symmetric encryption.
+key = PQC.derive_key(alice_secret, info="lab5/chat")
+locked = PQC.symmetric_encrypt("see you at noon", key)
+print(PQC.symmetric_decrypt(locked, PQC.derive_key(bob_secret, info="lab5/chat")).decode())
+
+# What if the wrapped secret is changed on the way?
+damaged = bytes([wrapped[0] ^ 1]) + wrapped[1:]
+print("damaged gives same secret?", PQC.decapsulate(damaged, bob_private_key) == alice_secret)
+```
+
+**Notice:** Alice and Bob end with the same 32 bytes without ever sending them. The damaged ciphertext does not raise an error. It quietly returns a different, useless secret.
+
+**Why it matters:** that quiet behavior is called *implicit rejection* and FIPS 203 requires it. An error would tell an attacker something about the private key each time they tried a modified ciphertext. A random-looking answer tells them nothing.
+
+## Lab 6: the price is size
+
+Post-quantum algorithms are fast. What you pay is bytes. Print the real numbers:
+
+```python
+from pqckit import PQC
+
+print(f"{'algorithm':22} {'standard':10} {'cat':>3} {'public key':>10} {'ct or sig':>10}")
+for a in PQC.algorithms():
+    size = a.get("ciphertext_bytes") or a.get("signature_bytes")
+    print(f"{a['name']:22} {a['standard'][:10]:10} {a['security_category']:>3} {a['public_key_bytes']:>10} {size:>10}")
+```
+
+Compare with what the world uses today:
+
+| | Classical | Post-quantum (pqckit default) |
+| --- | --- | --- |
+| Key exchange public key | X25519: 32 bytes | ML-KEM-768: 1,184 bytes |
+| Signature | Ed25519: 64 bytes | ML-DSA-65: 3,309 bytes |
+
+**Think about:** where does a 3,309-byte signature cause trouble? Consider a 4 KB cookie, a QR code, a single network packet of about 1,500 bytes, or a blockchain that stores every signature forever.
+
+## Lab 7: two languages, one format
+
+Keys and ciphertexts are plain strings with the same format in every language. Encrypt in Python, decrypt in JavaScript.
+
+Run this Python script. It writes a private key and a ciphertext to `lab7.json`:
+
+```python
+import json
+from pqckit import PQC
+
+public_key, private_key = PQC.generate_key_pair()
+with open("lab7.json", "w") as f:
+    json.dump({"privateKey": private_key, "ciphertext": PQC.encrypt("Hello from Python", public_key)}, f)
+print("wrote lab7.json")
+```
+
+Then run this with Node.js in the same folder (save it as `lab7.mjs`):
+
+```js
+import { readFileSync } from "node:fs";
+import { PQC } from "@pqckit/core";
+
+const { privateKey, ciphertext } = JSON.parse(readFileSync("lab7.json", "utf8"));
+console.log(await PQC.decrypt(ciphertext, privateKey));   // Hello from Python
+```
+
+**Why it works:** every binding calls the same Rust core. The byte layout is documented in [formats.md](formats.md); reading it and decoding a ciphertext header by hand is a good exercise. Delete `lab7.json` afterwards: it holds a private key.
+
+## How the pieces fit together
+
+When you call `encrypt`, four things happen:
+
+```text
+            recipient's public key
+                     │
+                     ▼
+   ┌─────────────────────────────────┐
+1. │ ML-KEM: make a fresh shared      │──► KEM ciphertext (1,088 bytes)
+   │ secret and wrap it               │
+   └────────────────┬────────────────┘
+                    ▼ shared secret (32 bytes)
+   ┌─────────────────────────────────┐
+2. │ HKDF-SHA256: turn the secret     │
+   │ into an encryption key           │
+   └────────────────┬────────────────┘
+                    ▼ AES key
+   ┌─────────────────────────────────┐
+3. │ AES-256-GCM: encrypt the message │──► encrypted message + 16-byte tag
+   │ in 64 KiB chunks                 │
+   └─────────────────────────────────┘
+
+4. Output = header + KEM ciphertext + encrypted chunks, written as text starting with "pqct_"
+```
+
+This combination of a KEM, a key derivation function, and a symmetric cipher is a standard called HPKE ([RFC 9180](https://www.rfc-editor.org/rfc/rfc9180)). The slow, clever post-quantum math is used once, on 32 bytes. The message itself is protected by AES, which is fast and already quantum-safe.
+
+pqckit does not implement these algorithms itself. It combines reviewed open-source implementations from the RustCrypto project; see [Under the hood](../README.md#under-the-hood).
+
+## A learning path
+
+1. **Use it.** Do the seven labs above. About an hour.
+2. **Build something small.** Pick one of the [project ideas](#project-ideas), or run a full example app from [`examples/`](../examples).
+3. **Read how it is applied.** [Add post-quantum encryption to your project](guide.md), then [algorithms.md](algorithms.md) and [security.md](security.md). Pay attention to the limitations; knowing what a tool does not do is most of security engineering.
+4. **Read the background.**
+   - NIST's project page: [Post-Quantum Cryptography](https://csrc.nist.gov/projects/post-quantum-cryptography).
+   - The standards themselves: [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final), [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final), [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final). Start with the overview sections; the algorithms are written as pseudocode.
+   - [RFC 9180](https://www.rfc-editor.org/rfc/rfc9180) for HPKE.
+   - Shor's original paper: [Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer](https://arxiv.org/abs/quant-ph/9508027).
+5. **Read the code.** Start at [`core/src/bindings.rs`](../core/src/bindings.rs), the API every language wraps, and follow one `encrypt` call down. Then look at how the tests in [`core/tests/`](../core/tests) check the algorithms against NIST's official test vectors.
+6. **Go deeper.** Implement a toy version of Learning With Errors with small numbers on paper or in a notebook to see why noise makes the problem hard. Keep toy code out of real projects.
+
+## Project ideas
+
+Small enough for a weekend, real enough for a portfolio or a class assignment.
+
+| Project | You will learn |
+| --- | --- |
+| A command-line secret vault that stores encrypted notes in a JSON file | Key storage, `context`, error handling |
+| An end-to-end encrypted chat between two terminals | KEM, key derivation, symmetric encryption, why authentication matters |
+| A file-signing tool that verifies downloads | Signatures, public key distribution, fingerprints |
+| A web form whose contents only the server can read ([Next.js example](../examples/nextjs)) | Browser and server roles, key pinning |
+| A size and speed report for every algorithm, with charts | Benchmarking, the trade-offs between parameter sets |
+| Take an open-source app that uses RSA and migrate it ([migration guides](migration/README.md)) | Real-world migration, running old and new side by side |
+| Encrypt in one language and decrypt in another | Wire formats, interoperability |
+
+## Questions to test yourself
+
+1. Why is data encrypted with RSA today at risk, even though no quantum computer can break it today?
+2. Why does AES-256 not need to be replaced?
+3. `encrypt` works with only a public key. What can the receiver therefore *not* know about a message?
+4. In Lab 5, why is returning a wrong secret safer than raising an error?
+5. Why does pqckit use ML-KEM on 32 bytes and AES on the message, instead of ML-KEM on the whole message?
+6. What does a `context` string protect against?
+7. When would you choose SLH-DSA over ML-DSA, and what do you give up?
+8. What is the argument for a hybrid such as X-Wing?
+
+The answers are in the labs above, [algorithms.md](algorithms.md), and [security.md](security.md).
+
+## Contribute
+
+Reading, testing, and questioning a cryptography library is one of the best ways to learn, and it helps everyone who uses it.
+
+- Found something unclear in this page? Open an issue or a pull request.
+- Want a first contribution? Translate a lab to another language binding, add an example app, or improve an error message. See [CONTRIBUTING.md](../CONTRIBUTING.md).
+- Think you found a security problem? Do not open a public issue. Follow [SECURITY.md](../SECURITY.md).
+
+Teachers: you are welcome to use these labs in a course. The project is Apache 2.0 licensed.
 
 
 <!-- file: docs/api.md -->

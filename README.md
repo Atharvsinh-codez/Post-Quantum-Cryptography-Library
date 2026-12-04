@@ -1,8 +1,25 @@
-# pqckit
+<h1 align="center">pqckit</h1>
 
-Post-quantum cryptography for every developer, every agent, and every project.
+<p align="center"><b>Post-quantum cryptography for every developer, every agent, and every project.</b></p>
 
-pqckit gives you post-quantum encryption and signatures behind one small API that is the same in every language:
+<p align="center">
+  <a href="https://www.npmjs.com/package/@pqckit/core"><img src="https://img.shields.io/npm/v/%40pqckit%2Fcore?label=npm" alt="npm version"></a>
+  <a href="https://pypi.org/project/pqckit/"><img src="https://img.shields.io/pypi/v/pqckit?label=PyPI" alt="PyPI version"></a>
+  <a href="https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/actions/workflows/ci.yml"><img src="https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache 2.0 license"></a>
+</p>
+
+<p align="center">
+  <a href="docs/guide.md"><b>Add it to your project</b></a> ·
+  <a href="docs/learn.md"><b>Learn how it works</b></a> ·
+  <a href="docs/api.md">API</a> ·
+  <a href="examples">Examples</a> ·
+  <a href="skills/add-post-quantum-cryptography">Agent skill</a>
+</p>
+
+In 1994, Peter Shor proved that a quantum computer can break RSA and elliptic-curve cryptography, which protect almost everything online. Attackers do not need that machine today. They can save your encrypted data now and decrypt it later.
+
+pqckit lets you protect your data against that today, in three lines that are the same in every language:
 
 ```js
 const keys = await PQC.generateKeyPair();
@@ -16,6 +33,8 @@ It uses the NIST standards ML-KEM (FIPS 203), ML-DSA (FIPS 204), and SLH-DSA (FI
 
 ## Contents
 
+- [Add post-quantum encryption to your project](#add-post-quantum-encryption-to-your-project)
+- [Students and learners](#students-and-learners)
 - [Why](#why)
 - [Platforms and maturity](#platforms-and-maturity)
 - [Install](#install)
@@ -28,6 +47,65 @@ It uses the NIST standards ML-KEM (FIPS 203), ML-DSA (FIPS 204), and SLH-DSA (FI
 - [Limitations](#limitations)
 - [For AI agents](#for-ai-agents)
 - [Contributing, security, license](#contributing)
+
+## Add post-quantum encryption to your project
+
+There are two ways. Both take a few minutes. The full walkthrough, with recipes for databases, browsers, webhooks, files, and existing RSA data, is in **[docs/guide.md](docs/guide.md)**.
+
+### Way 1: ask your coding agent
+
+pqckit ships an agent skill, **Add-Post-Quantum-Cryptography**, for Claude Code, Codex, Cursor, GitHub Copilot, Factory Droid, and any tool that reads Agent Skills.
+
+```sh
+git clone --depth 1 https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit /tmp/pqckit
+mkdir -p .claude/skills && cp -R /tmp/pqckit/skills/add-post-quantum-cryptography .claude/skills/
+```
+
+Then say what you want:
+
+> Add post-quantum encryption to the messages in this app.
+
+The agent finds the right places, adds pqckit with real library calls, keeps private keys on the server, and reports what is and is not protected. Paths for other tools are in the [skill README](skills/add-post-quantum-cryptography/README.md).
+
+### Way 2: three steps by hand
+
+**1. Install**
+
+```sh
+npm install @pqckit/core     # JavaScript / TypeScript
+pip install pqckit           # Python
+```
+
+**2. Create your keys once**, and store the private key as a server-side secret (an environment variable or a secret manager):
+
+```sh
+node --input-type=module -e 'import { PQC } from "@pqckit/core"; const k = await PQC.generateKeyPair(); console.log("PQC_PUBLIC_KEY=" + k.publicKey + "\nPQC_PRIVATE_KEY=" + k.privateKey);'
+```
+
+**3. Encrypt with the public key, decrypt with the private key**
+
+```js
+import { PQC } from "@pqckit/core";
+
+// Anywhere: the browser, a mobile app, another service. The public key is safe to share.
+const encrypted = await PQC.encrypt("card ending 4242", process.env.PQC_PUBLIC_KEY, { context: "payments/v1" });
+
+// Only on your server, where the private key lives.
+const decrypted = await PQC.decrypt(encrypted, process.env.PQC_PRIVATE_KEY, { context: "payments/v1" });
+```
+
+`encrypted` is a plain string starting with `pqct_`. Save it in your database, send it in JSON, or put it in a file.
+
+| You want to | Read |
+| --- | --- |
+| Encrypt database fields, browser-to-server data, or files | [docs/guide.md](docs/guide.md#recipes) |
+| Sign webhooks, API responses, or releases | [docs/guide.md](docs/guide.md#sign-and-verify) |
+| Replace RSA, ECDH, ECDSA, or EdDSA in existing code | [docs/migration](docs/migration/README.md) |
+| Start from a working app | [examples](#examples): Next.js, React, Express, FastAPI, Flask, Django, Tauri |
+
+## Students and learners
+
+New to post-quantum cryptography? **[docs/learn.md](docs/learn.md)** explains the problem in plain words and has seven short labs you can run on your laptop with the real algorithms: encrypt a message, watch tampering get detected, sign something, see what a KEM does, and compare key sizes. It ends with a learning path, project ideas, and questions to test yourself. Teachers are welcome to use it in courses.
 
 ## Why
 
@@ -217,6 +295,8 @@ Working, tested examples in [`examples/`](examples):
 
 ## Documentation
 
+- [Add post-quantum encryption to your project](docs/guide.md): step by step, with recipes and a production checklist
+- [Learn post-quantum cryptography](docs/learn.md): for students and newcomers, with hands-on labs
 - [API reference](docs/api.md)
 - [Algorithms and sizes](docs/algorithms.md)
 - [Wire formats](docs/formats.md)
@@ -255,7 +335,7 @@ Encryption is HPKE base mode (RFC 9180) with the KEM identifiers from draft-ietf
 - [AGENTS.md](AGENTS.md): how to work in this repository.
 - [llms.txt](llms.txt) and [llms-full.txt](llms-full.txt): the library summarized for language models.
 - [context.txt](context.txt) and [rlm.txt](rlm.txt): compact context for agents adding pqckit to a project.
-- [Add-Post-Quantum-Cryptography skill](skills/add-post-quantum-cryptography): an agent skill for Claude Code, Codex, Cursor, and GitHub Copilot that adds pqckit to an existing project.
+- [Add-Post-Quantum-Cryptography skill](skills/add-post-quantum-cryptography): an agent skill for Claude Code, Codex, Cursor, GitHub Copilot, and Factory Droid that adds pqckit to an existing project.
 
 ## Contributing
 

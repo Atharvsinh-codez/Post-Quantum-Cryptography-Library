@@ -7,6 +7,8 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sources = [
   "README.md",
+  "docs/guide.md",
+  "docs/learn.md",
   "docs/api.md",
   "docs/algorithms.md",
   "docs/formats.md",
