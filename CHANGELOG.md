@@ -13,7 +13,7 @@ First version.
 - Rust core (`pqckit-core`) with ML-KEM-768/1024 and X-Wing encryption (HPKE, RFC 9180, HKDF-SHA256, AES-256-GCM, 64 KiB authenticated chunks), ML-DSA-44/65/87 and all 12 SLH-DSA signature parameter sets, key establishment, HKDF, AES-256-GCM, and versioned key and ciphertext formats.
 - NIST ACVP test vectors for ML-KEM key generation, ML-DSA key generation and verification, and SLH-DSA key generation and verification.
 - Rust crate `pqckit` with the `PQC` facade and the `pqckit` CLI.
-- JavaScript/TypeScript package `pqckit` (WebAssembly, Node.js 18+ and browsers), including file and stream encryption, tested against `@noble/post-quantum`.
+- JavaScript/TypeScript package `@pqckit/core` (WebAssembly, Node.js 18+ and browsers), including file and stream encryption, tested against `@noble/post-quantum`.
 - Python package `pqckit` (PyO3, Python 3.9+).
 - C ABI (`packages/ffi`), Swift package `PQCKit` for iOS and macOS, and Kotlin/JNI binding for Android and the JVM.
 - Cross-language interoperability tests.

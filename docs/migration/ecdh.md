@@ -21,7 +21,7 @@ const shared = await crypto.subtle.deriveBits({ name: "ECDH", public: peerPublic
 After:
 
 ```js
-import { PQC } from "pqckit";
+import { PQC } from "@pqckit/core";
 
 // Server (recipient): a key pair per session, or a long-term key pair
 const server = await PQC.generateKeyPair();

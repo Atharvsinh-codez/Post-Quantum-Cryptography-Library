@@ -1,5 +1,5 @@
 // Encrypts a message to the server and verifies the signed receipt.
-import { PQC } from "pqckit";
+import { PQC } from "@pqckit/core";
 
 const base = process.env.SERVER_URL ?? "http://localhost:3000";
 const keys = await (await fetch(`${base}/api/keys`)).json();

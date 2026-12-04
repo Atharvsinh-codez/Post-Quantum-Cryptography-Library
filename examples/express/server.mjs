@@ -3,7 +3,7 @@
 //   PQC_ENCRYPTION_KEY=pqsk_...  private key for decryption (generated if unset)
 //   PQC_SIGNING_KEY=pqsk_...     private key for signing (generated if unset)
 import express from "express";
-import { PQC, PQCError } from "pqckit";
+import { PQC, PQCError } from "@pqckit/core";
 
 async function loadKey(variable, generate) {
   const privateKey = process.env[variable] ?? (await generate()).privateKey;

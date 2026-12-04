@@ -1,5 +1,5 @@
 import "server-only";
-import { PQC } from "pqckit";
+import { PQC } from "@pqckit/core";
 
 // Set PQC_ENCRYPTION_KEY and PQC_SIGNING_KEY (pqsk_...) in your environment for real deployments.
 // Without them a temporary key pair is generated per server process.

@@ -4,7 +4,7 @@ Everything an agent needs to wire pqckit into a project. The full documentation 
 
 ## Install
 
-Check whether the packages are published (`npm view pqckit version`, `pip index versions pqckit`, `cargo search pqckit`). If they are, use the package manager. Until the first release they must be built from source:
+Check whether the packages are published (`npm view @pqckit/core version`, `pip index versions pqckit`, `cargo search pqckit`). If they are, use the package manager. Until the first release they must be built from source:
 
 ```sh
 git clone https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit pqckit
@@ -14,7 +14,7 @@ cd pqckit
 rustup target add wasm32-unknown-unknown
 cargo install wasm-bindgen-cli --version 0.2.130 --locked
 cd packages/javascript && npm ci && npm run build && npm pack
-# in the app: npm install /path/to/pqckit/packages/javascript/pqckit-0.1.0.tgz
+# in the app: npm install /path/to/pqckit/packages/javascript/pqckit-core-0.1.0.tgz
 
 # Python: needs Rust
 pip install maturin && pip install /path/to/pqckit/packages/python

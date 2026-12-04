@@ -2,7 +2,7 @@ name: Release
 
 # Publishes to npm, PyPI, and crates.io when a version tag (v*) is pushed.
 # Required configuration (see docs/releasing.md):
-#   - npm: a trusted publisher for "pqckit" pointing at this repository and release.yml
+#   - npm: a trusted publisher for "@pqckit/core" pointing at this repository and release.yml
 #     (no secret needed). For the very first publish, before the package exists on npm,
 #     set the repository secret NPM_TOKEN instead; delete it once trusted publishing works.
 #   - PyPI: a (pending) trusted publisher for "pqckit" with workflow release.yml and

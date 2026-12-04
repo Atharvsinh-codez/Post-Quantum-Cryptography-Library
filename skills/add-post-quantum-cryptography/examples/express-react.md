@@ -6,7 +6,7 @@ Based on `examples/express` and `examples/react` in the pqckit repository.
 
 ```js
 import express from "express";
-import { PQC, PQCError } from "pqckit";
+import { PQC, PQCError } from "@pqckit/core";
 
 const CONTEXT = "myapp/messages/v1";
 
@@ -53,7 +53,7 @@ app.use((error, _req, res, _next) => {
 app.listen(Number(process.env.PORT ?? 3000));
 ```
 
-CommonJS works too: `const { PQC, PQCError } = require("pqckit");`.
+CommonJS works too: `const { PQC, PQCError } = require("@pqckit/core");`.
 
 ## Browser client (React hook)
 
@@ -65,7 +65,7 @@ const PINNED_FINGERPRINT = import.meta.env.VITE_PQC_FINGERPRINT; // public value
 
 export function useSecureSend() {
   return useCallback(async (value: unknown) => {
-    const { PQC } = await import("pqckit");
+    const { PQC } = await import("@pqckit/core");
     const keys = await (await fetch("/api/keys")).json();
     if (PINNED_FINGERPRINT && (await PQC.inspectKey(keys.encryptionKey)).fingerprint !== PINNED_FINGERPRINT) {
       throw new Error("Server key does not match the pinned fingerprint");

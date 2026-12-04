@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@tauri-apps/api": "^2.0.0",
-    "pqckit": "file:../../packages/javascript"
+    "@pqckit/core": "file:../../packages/javascript"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.0.0",

@@ -8,7 +8,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "pqckit": "file:../../packages/javascript",
+    "@pqckit/core": "file:../../packages/javascript",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },

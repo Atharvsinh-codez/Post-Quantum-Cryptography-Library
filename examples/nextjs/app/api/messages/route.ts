@@ -1,4 +1,4 @@
-import { PQC, PQCError } from "pqckit";
+import { PQC, PQCError } from "@pqckit/core";
 import { MESSAGE_CONTEXT, serverKeys } from "@/lib/keys";
 
 // pqckit runs WebAssembly compiled at startup, which the Edge runtime does not allow.

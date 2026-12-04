@@ -4,8 +4,8 @@
 
 Key facts for code generation:
 
-- Install: `npm install pqckit`, `pip install pqckit`, `cargo add pqckit` (until the first release, build from source; see the README).
-- JavaScript (all methods async): `import { PQC } from "pqckit"`; `const { publicKey, privateKey } = await PQC.generateKeyPair()`; `await PQC.encrypt(data, publicKey)` returns a `"pqct_..."` string; `await PQC.decrypt(ciphertext, privateKey)`; `await PQC.generateSigningKeyPair()`; `await PQC.sign(message, privateKey)` returns base64url; `await PQC.verify(message, signature, publicKey)` returns boolean.
+- Install: `npm install @pqckit/core`, `pip install pqckit`, `cargo add pqckit` (until the first release, build from source; see the README).
+- JavaScript (all methods async): `import { PQC } from "@pqckit/core"`; `const { publicKey, privateKey } = await PQC.generateKeyPair()`; `await PQC.encrypt(data, publicKey)` returns a `"pqct_..."` string; `await PQC.decrypt(ciphertext, privateKey)`; `await PQC.generateSigningKeyPair()`; `await PQC.sign(message, privateKey)` returns base64url; `await PQC.verify(message, signature, publicKey)` returns boolean.
 - Python (synchronous): `from pqckit import PQC`; `public_key, private_key = PQC.generate_key_pair()`; `PQC.encrypt(data, public_key)`; `PQC.decrypt(ciphertext, private_key)`; `PQC.sign(message, private_key)`; `PQC.verify(message, signature, public_key)`.
 - Rust: `use pqckit::PQC; let keys = PQC::generate_key_pair()?; PQC::encrypt("text", &keys.public_key)?; PQC::decrypt(&ct, &keys.private_key)?`.
 - Public keys start with `pqpk_`, private keys with `pqsk_`, text ciphertexts with `pqct_`. Keys determine the algorithm; operations take no algorithm argument.

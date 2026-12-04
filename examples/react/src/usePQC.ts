@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { PQC, type KeyPair } from "pqckit";
+import { PQC, type KeyPair } from "@pqckit/core";
 
 /**
  * Creates an encryption key pair once and keeps it in memory. Real apps usually load the

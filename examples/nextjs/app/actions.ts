@@ -1,6 +1,6 @@
 "use server";
 
-import { PQC } from "pqckit";
+import { PQC } from "@pqckit/core";
 import { serverKeys } from "@/lib/keys";
 
 /** Server Action: signs a document on the server with the server's ML-DSA key. */

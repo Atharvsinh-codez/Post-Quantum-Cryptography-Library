@@ -16,7 +16,7 @@ const decrypted = privateDecrypt({ key: rsaPrivatePem, padding: constants.RSA_PK
 After:
 
 ```js
-import { PQC } from "pqckit";
+import { PQC } from "@pqckit/core";
 
 const { publicKey, privateKey } = await PQC.generateKeyPair();
 const encrypted = await PQC.encrypt(secret, publicKey);

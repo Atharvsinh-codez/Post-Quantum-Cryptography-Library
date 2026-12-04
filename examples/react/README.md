@@ -7,7 +7,7 @@ npm install
 npm run dev
 ```
 
-`package.json` points at the local package; build it first with `npm run build` in `packages/javascript`. In your own app use `npm install pqckit`.
+`package.json` points at the local package; build it first with `npm run build` in `packages/javascript`. In your own app use `npm install @pqckit/core`.
 
 Notes:
 

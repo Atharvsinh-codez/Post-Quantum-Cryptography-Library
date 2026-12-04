@@ -10,7 +10,7 @@ npm install
 npm run dev        # or: npm run build && npm start
 ```
 
-`package.json` points at the local package; build it first with `npm run build` in `packages/javascript`. In your own app use `npm install pqckit`.
+`package.json` points at the local package; build it first with `npm run build` in `packages/javascript`. In your own app use `npm install @pqckit/core`.
 
 Set real keys in production (`.env.local`, Vercel project settings, or your secret manager):
 
@@ -23,6 +23,6 @@ Without them each server bundle generates temporary keys, which is only suitable
 
 Notes:
 
-- No `next.config` changes are needed. The same `import { PQC } from "pqckit"` works in client components, server components, route handlers, and Server Actions; the package picks the browser or Node.js build automatically.
+- No `next.config` changes are needed. The same `import { PQC } from "@pqckit/core"` works in client components, server components, route handlers, and Server Actions; the package picks the browser or Node.js build automatically.
 - Use the Node.js runtime (`export const runtime = "nodejs"`, the default). The Edge runtime and other environments that forbid compiling WebAssembly from bytes at runtime are not supported yet.
-- In this example's production build the home page weighs about 330 KB of JavaScript, most of it the embedded WebAssembly module. Load pqckit only on the pages that need it, or with `await import("pqckit")` when the user takes the action.
+- In this example's production build the home page weighs about 330 KB of JavaScript, most of it the embedded WebAssembly module. Load pqckit only on the pages that need it, or with `await import("@pqckit/core")` when the user takes the action.

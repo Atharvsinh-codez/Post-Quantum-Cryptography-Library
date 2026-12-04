@@ -86,7 +86,7 @@ pub fn run() {
 
 ```ts
 import { invoke } from "@tauri-apps/api/core";
-import { PQC } from "pqckit";
+import { PQC } from "@pqckit/core";
 
 const context = "myapp/messages/v1";
 const [encryptionKey, signingKey] = await invoke<[string, string]>("public_keys");

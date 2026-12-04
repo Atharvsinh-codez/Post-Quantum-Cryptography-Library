@@ -48,7 +48,7 @@ The standards are final, but using them correctly still means choosing parameter
 
 | Binding | Package | Runs on | Status |
 | --- | --- | --- | --- |
-| JavaScript / TypeScript | `pqckit` (npm) | Node.js 18+, browsers, Next.js, React, Vue, Svelte, Electron, Tauri webviews, web workers | Beta. Tested in CI on Node 18-24; the browser build is exercised in Chromium through the examples. |
+| JavaScript / TypeScript | `@pqckit/core` (npm) | Node.js 18+, browsers, Next.js, React, Vue, Svelte, Electron, Tauri webviews, web workers | Beta. Tested in CI on Node 18-24; the browser build is exercised in Chromium through the examples. |
 | Python | `pqckit` (PyPI) | CPython 3.9+ on Linux, macOS, Windows; FastAPI, Django, Flask | Beta. Tested in CI on all three OSes. |
 | Rust | `pqckit` (crates.io) + `pqckit` CLI | Any Rust target with `std`, including Tauri | Beta. |
 | WebAssembly | inside the npm package | Any runtime with WebAssembly and `crypto.getRandomValues` | Beta. |
@@ -69,7 +69,7 @@ cd pqckit
 # JavaScript / TypeScript (needs Rust, the wasm32 target, and wasm-bindgen-cli 0.2.130)
 rustup target add wasm32-unknown-unknown
 cargo install wasm-bindgen-cli --version 0.2.130 --locked
-cd packages/javascript && npm ci && npm run build && npm pack   # then: npm install ./pqckit-0.1.0.tgz
+cd packages/javascript && npm ci && npm run build && npm pack   # then: npm install ./pqckit-core-0.1.0.tgz
 
 # Python (needs Rust)
 pip install maturin && pip install ./packages/python
@@ -83,10 +83,12 @@ cargo install --path packages/rust
 After the first release:
 
 ```sh
-npm install pqckit
+npm install @pqckit/core
 pip install pqckit
 cargo add pqckit
 ```
+
+The npm package is scoped (`@pqckit/core`) because npm reserves names that look similar to existing packages; Python and Rust use `pqckit`.
 
 Swift, Kotlin/Android, and C: see [packages/swift](packages/swift/README.md), [packages/kotlin](packages/kotlin/README.md), and [packages/ffi](packages/ffi/README.md).
 
@@ -95,7 +97,7 @@ Swift, Kotlin/Android, and C: see [packages/swift](packages/swift/README.md), [p
 ### JavaScript / TypeScript
 
 ```ts
-import { PQC } from "pqckit";
+import { PQC } from "@pqckit/core";
 
 // Encryption (ML-KEM-768)
 const keys = await PQC.generateKeyPair();
@@ -669,28 +671,28 @@ pqckit has one Rust core and a binding for each kind of runtime. This page expla
 
 | Platform | Use | Tested |
 | --- | --- | --- |
-| Node.js 18+ | `npm install pqckit` | CI: Node 18, 20, 22, 24 |
-| Browsers | `npm install pqckit` with any bundler | Chromium, through the React and Next.js examples |
-| Next.js (App Router and Pages) | `pqckit` in client and server code | `examples/nextjs` build in CI |
+| Node.js 18+ | `npm install @pqckit/core` | CI: Node 18, 20, 22, 24 |
+| Browsers | `npm install @pqckit/core` with any bundler | Chromium, through the React and Next.js examples |
+| Next.js (App Router and Pages) | `@pqckit/core` in client and server code | `examples/nextjs` build in CI |
 | Vite, webpack, Rollup, esbuild, Parcel, Turbopack | No configuration | Vite and Next.js (webpack) builds in CI |
-| Web workers, service workers | `pqckit` | Same build as browsers; not separately tested |
-| Electron | `pqckit` in the main process (Node build) or renderer (browser build) | Not separately tested |
-| Tauri 2 (desktop, iOS, Android) | `pqckit` in the webview and/or the `pqckit` crate in Rust | `examples/tauri` command tests in CI (desktop Linux) |
+| Web workers, service workers | `@pqckit/core` | Same build as browsers; not separately tested |
+| Electron | `@pqckit/core` in the main process (Node build) or renderer (browser build) | Not separately tested |
+| Tauri 2 (desktop, iOS, Android) | `@pqckit/core` in the webview and/or the `pqckit` crate in Rust | `examples/tauri` command tests in CI (desktop Linux) |
 | Python 3.9+ | `pip install pqckit` | CI: Linux, macOS, Windows |
 | Rust | `cargo add pqckit` | CI: Linux, macOS, Windows |
 | iOS, macOS, tvOS, watchOS, visionOS | Swift package in `packages/swift` | CI: macOS tests and iOS Simulator build |
 | Android | Kotlin + JNI libraries in `packages/kotlin` | CI: builds for 4 ABIs; JNI tested on the desktop JVM |
 | JVM (Kotlin, Java) | `packages/kotlin` | CI: Linux |
 | C, C++, Go, C#, PHP, Ruby, Dart, Zig | C ABI in `packages/ffi` | CI: C test on Linux |
-| Deno, Bun | `npm:pqckit` | Expected to work (standard WebAssembly and Web Crypto), not tested |
+| Deno, Bun | `npm:@pqckit/core` | Expected to work (standard WebAssembly and Web Crypto), not tested |
 | React Native | Native module over the Swift and Kotlin bindings | Not tested; see below |
 | Vercel Edge, Cloudflare Workers | Not supported yet | |
 
 ## Node.js
 
 ```js
-import { PQC } from "pqckit";          // ESM
-const { PQC } = require("pqckit");      // CommonJS
+import { PQC } from "@pqckit/core";          // ESM
+const { PQC } = require("@pqckit/core");      // CommonJS
 ```
 
 The Node.js build adds `encryptFile` and `decryptFile`. Operations run on the calling thread. They are fast (about 0.3 ms to encrypt a short message with ML-KEM-768, 7 ms to sign with ML-DSA-65 in WebAssembly), but for bulk work in a busy server, move them to a `worker_threads` worker.
@@ -699,13 +701,13 @@ The Node.js build adds `encryptFile` and `decryptFile`. Operations run on the ca
 
 The WebAssembly module (about 120 KB gzipped on its own) is embedded in the JavaScript as base64, so there is no `.wasm` file to serve and no bundler plugin to configure. The package needs `WebAssembly` and `crypto.getRandomValues`, which every current browser has. Browsers only expose `crypto.getRandomValues` on secure origins in some contexts; serve your app over HTTPS (localhost counts).
 
-The bundle is large compared with most JavaScript libraries (about 200 KB gzipped once embedded). Load it where it is used, for example `const { PQC } = await import("pqckit")` in an event handler.
+The bundle is large compared with most JavaScript libraries (about 200 KB gzipped once embedded). Load it where it is used, for example `const { PQC } = await import("@pqckit/core")` in an event handler.
 
 If your site has a Content Security Policy, add `'wasm-unsafe-eval'` to `script-src`. Without it the browser refuses to compile WebAssembly and pqckit fails with `UNSUPPORTED_ENVIRONMENT`.
 
 ## Next.js
 
-- Client components, server components, route handlers, Server Actions, and `getServerSideProps` can all `import { PQC } from "pqckit"`. No `next.config` changes are needed.
+- Client components, server components, route handlers, Server Actions, and `getServerSideProps` can all `import { PQC } from "@pqckit/core"`. No `next.config` changes are needed.
 - Keep private keys in server-only modules (`import "server-only"`) and read them from environment variables. Never put them in `NEXT_PUBLIC_*` variables.
 - Route handlers and middleware must use the Node.js runtime. The Edge runtime forbids compiling WebAssembly from bytes at runtime.
 
@@ -716,7 +718,7 @@ See [examples/nextjs](../examples/nextjs).
 Two options, which can be combined:
 
 1. **Rust side (recommended for private keys).** Add `pqckit = "0.1"` to `src-tauri/Cargo.toml` and expose commands. Keys stay out of the webview.
-2. **Webview.** `npm install pqckit` and use it like any browser app. Add `'wasm-unsafe-eval'` to the CSP in `tauri.conf.json`.
+2. **Webview.** `npm install @pqckit/core` and use it like any browser app. Add `'wasm-unsafe-eval'` to the CSP in `tauri.conf.json`.
 
 Both produce the same formats. This works on Tauri's desktop and mobile targets because the Rust crate and the WebAssembly build are both platform-independent. See [examples/tauri](../examples/tauri).
 
@@ -959,7 +961,7 @@ const decrypted = privateDecrypt({ key: rsaPrivatePem, padding: constants.RSA_PK
 After:
 
 ```js
-import { PQC } from "pqckit";
+import { PQC } from "@pqckit/core";
 
 const { publicKey, privateKey } = await PQC.generateKeyPair();
 const encrypted = await PQC.encrypt(secret, publicKey);
@@ -1041,7 +1043,7 @@ const shared = await crypto.subtle.deriveBits({ name: "ECDH", public: peerPublic
 After:
 
 ```js
-import { PQC } from "pqckit";
+import { PQC } from "@pqckit/core";
 
 // Server (recipient): a key pair per session, or a long-term key pair
 const server = await PQC.generateKeyPair();
@@ -1110,7 +1112,7 @@ const ok = verify(null, Buffer.from(message), publicKey, signature);
 After:
 
 ```js
-import { PQC } from "pqckit";
+import { PQC } from "@pqckit/core";
 const signer = await PQC.generateSigningKeyPair();                   // ML-DSA-65
 const signature = await PQC.sign(message, signer.privateKey);         // base64url
 const ok = await PQC.verify(message, signature, signer.publicKey);    // true / false
@@ -1253,11 +1255,11 @@ Keep TLS on in every case. pqckit adds protection; it does not replace transport
 Post-quantum encryption and signatures for Node.js, browsers, Next.js, React, Tauri, Electron, and any bundler. ML-KEM (FIPS 203), ML-DSA (FIPS 204), and SLH-DSA (FIPS 205), compiled from a Rust core to WebAssembly.
 
 ```sh
-npm install pqckit
+npm install @pqckit/core
 ```
 
 ```ts
-import { PQC } from "pqckit";
+import { PQC } from "@pqckit/core";
 
 const keys = await PQC.generateKeyPair();                         // ML-KEM-768
 const encrypted = await PQC.encrypt("Hello, World!", keys.publicKey);
@@ -1296,7 +1298,7 @@ All methods are async. Full reference: [docs/api.md](https://github.com/Atharvsi
 ## Platform notes
 
 - **Node.js 18+.** Encrypting a short message takes well under a millisecond.
-- **Browsers.** Needs WebAssembly and `crypto.getRandomValues`. With a Content Security Policy, allow `'wasm-unsafe-eval'`. The package adds about 200 KB gzipped; load it lazily with `await import("pqckit")` if that matters.
+- **Browsers.** Needs WebAssembly and `crypto.getRandomValues`. With a Content Security Policy, allow `'wasm-unsafe-eval'`. The package adds about 200 KB gzipped; load it lazily with `await import("@pqckit/core")` if that matters.
 - **Next.js.** Works in client and server code with the Node.js runtime. The Edge runtime is not supported yet.
 - **React Native.** Hermes has no WebAssembly; use the native Swift and Kotlin bindings.
 

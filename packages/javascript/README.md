@@ -3,11 +3,11 @@
 Post-quantum encryption and signatures for Node.js, browsers, Next.js, React, Tauri, Electron, and any bundler. ML-KEM (FIPS 203), ML-DSA (FIPS 204), and SLH-DSA (FIPS 205), compiled from a Rust core to WebAssembly.
 
 ```sh
-npm install pqckit
+npm install @pqckit/core
 ```
 
 ```ts
-import { PQC } from "pqckit";
+import { PQC } from "@pqckit/core";
 
 const keys = await PQC.generateKeyPair();                         // ML-KEM-768
 const encrypted = await PQC.encrypt("Hello, World!", keys.publicKey);
@@ -46,7 +46,7 @@ All methods are async. Full reference: [docs/api.md](https://github.com/Atharvsi
 ## Platform notes
 
 - **Node.js 18+.** Encrypting a short message takes well under a millisecond.
-- **Browsers.** Needs WebAssembly and `crypto.getRandomValues`. With a Content Security Policy, allow `'wasm-unsafe-eval'`. The package adds about 200 KB gzipped; load it lazily with `await import("pqckit")` if that matters.
+- **Browsers.** Needs WebAssembly and `crypto.getRandomValues`. With a Content Security Policy, allow `'wasm-unsafe-eval'`. The package adds about 200 KB gzipped; load it lazily with `await import("@pqckit/core")` if that matters.
 - **Next.js.** Works in client and server code with the Node.js runtime. The Edge runtime is not supported yet.
 - **React Native.** Hermes has no WebAssembly; use the native Swift and Kotlin bindings.
 

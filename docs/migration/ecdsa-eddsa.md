@@ -14,7 +14,7 @@ const ok = verify(null, Buffer.from(message), publicKey, signature);
 After:
 
 ```js
-import { PQC } from "pqckit";
+import { PQC } from "@pqckit/core";
 const signer = await PQC.generateSigningKeyPair();                   // ML-DSA-65
 const signature = await PQC.sign(message, signer.privateKey);         // base64url
 const ok = await PQC.verify(message, signature, signer.publicKey);    // true / false

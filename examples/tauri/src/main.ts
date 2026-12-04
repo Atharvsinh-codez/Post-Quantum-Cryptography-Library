@@ -1,5 +1,5 @@
 import { invoke } from "@tauri-apps/api/core";
-import { PQC } from "pqckit";
+import { PQC } from "@pqckit/core";
 
 const log = document.querySelector<HTMLPreElement>("#log")!;
 const message = document.querySelector<HTMLTextAreaElement>("#message")!;

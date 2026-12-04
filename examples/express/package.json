@@ -8,6 +8,6 @@
   },
   "dependencies": {
     "express": "^5.1.0",
-    "pqckit": "file:../../packages/javascript"
+    "@pqckit/core": "file:../../packages/javascript"
   }
 }

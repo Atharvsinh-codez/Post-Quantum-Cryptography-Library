@@ -4,28 +4,28 @@ pqckit has one Rust core and a binding for each kind of runtime. This page expla
 
 | Platform | Use | Tested |
 | --- | --- | --- |
-| Node.js 18+ | `npm install pqckit` | CI: Node 18, 20, 22, 24 |
-| Browsers | `npm install pqckit` with any bundler | Chromium, through the React and Next.js examples |
-| Next.js (App Router and Pages) | `pqckit` in client and server code | `examples/nextjs` build in CI |
+| Node.js 18+ | `npm install @pqckit/core` | CI: Node 18, 20, 22, 24 |
+| Browsers | `npm install @pqckit/core` with any bundler | Chromium, through the React and Next.js examples |
+| Next.js (App Router and Pages) | `@pqckit/core` in client and server code | `examples/nextjs` build in CI |
 | Vite, webpack, Rollup, esbuild, Parcel, Turbopack | No configuration | Vite and Next.js (webpack) builds in CI |
-| Web workers, service workers | `pqckit` | Same build as browsers; not separately tested |
-| Electron | `pqckit` in the main process (Node build) or renderer (browser build) | Not separately tested |
-| Tauri 2 (desktop, iOS, Android) | `pqckit` in the webview and/or the `pqckit` crate in Rust | `examples/tauri` command tests in CI (desktop Linux) |
+| Web workers, service workers | `@pqckit/core` | Same build as browsers; not separately tested |
+| Electron | `@pqckit/core` in the main process (Node build) or renderer (browser build) | Not separately tested |
+| Tauri 2 (desktop, iOS, Android) | `@pqckit/core` in the webview and/or the `pqckit` crate in Rust | `examples/tauri` command tests in CI (desktop Linux) |
 | Python 3.9+ | `pip install pqckit` | CI: Linux, macOS, Windows |
 | Rust | `cargo add pqckit` | CI: Linux, macOS, Windows |
 | iOS, macOS, tvOS, watchOS, visionOS | Swift package in `packages/swift` | CI: macOS tests and iOS Simulator build |
 | Android | Kotlin + JNI libraries in `packages/kotlin` | CI: builds for 4 ABIs; JNI tested on the desktop JVM |
 | JVM (Kotlin, Java) | `packages/kotlin` | CI: Linux |
 | C, C++, Go, C#, PHP, Ruby, Dart, Zig | C ABI in `packages/ffi` | CI: C test on Linux |
-| Deno, Bun | `npm:pqckit` | Expected to work (standard WebAssembly and Web Crypto), not tested |
+| Deno, Bun | `npm:@pqckit/core` | Expected to work (standard WebAssembly and Web Crypto), not tested |
 | React Native | Native module over the Swift and Kotlin bindings | Not tested; see below |
 | Vercel Edge, Cloudflare Workers | Not supported yet | |
 
 ## Node.js
 
 ```js
-import { PQC } from "pqckit";          // ESM
-const { PQC } = require("pqckit");      // CommonJS
+import { PQC } from "@pqckit/core";          // ESM
+const { PQC } = require("@pqckit/core");      // CommonJS
 ```
 
 The Node.js build adds `encryptFile` and `decryptFile`. Operations run on the calling thread. They are fast (about 0.3 ms to encrypt a short message with ML-KEM-768, 7 ms to sign with ML-DSA-65 in WebAssembly), but for bulk work in a busy server, move them to a `worker_threads` worker.
@@ -34,13 +34,13 @@ The Node.js build adds `encryptFile` and `decryptFile`. Operations run on the ca
 
 The WebAssembly module (about 120 KB gzipped on its own) is embedded in the JavaScript as base64, so there is no `.wasm` file to serve and no bundler plugin to configure. The package needs `WebAssembly` and `crypto.getRandomValues`, which every current browser has. Browsers only expose `crypto.getRandomValues` on secure origins in some contexts; serve your app over HTTPS (localhost counts).
 
-The bundle is large compared with most JavaScript libraries (about 200 KB gzipped once embedded). Load it where it is used, for example `const { PQC } = await import("pqckit")` in an event handler.
+The bundle is large compared with most JavaScript libraries (about 200 KB gzipped once embedded). Load it where it is used, for example `const { PQC } = await import("@pqckit/core")` in an event handler.
 
 If your site has a Content Security Policy, add `'wasm-unsafe-eval'` to `script-src`. Without it the browser refuses to compile WebAssembly and pqckit fails with `UNSUPPORTED_ENVIRONMENT`.
 
 ## Next.js
 
-- Client components, server components, route handlers, Server Actions, and `getServerSideProps` can all `import { PQC } from "pqckit"`. No `next.config` changes are needed.
+- Client components, server components, route handlers, Server Actions, and `getServerSideProps` can all `import { PQC } from "@pqckit/core"`. No `next.config` changes are needed.
 - Keep private keys in server-only modules (`import "server-only"`) and read them from environment variables. Never put them in `NEXT_PUBLIC_*` variables.
 - Route handlers and middleware must use the Node.js runtime. The Edge runtime forbids compiling WebAssembly from bytes at runtime.
 
@@ -51,7 +51,7 @@ See [examples/nextjs](../examples/nextjs).
 Two options, which can be combined:
 
 1. **Rust side (recommended for private keys).** Add `pqckit = "0.1"` to `src-tauri/Cargo.toml` and expose commands. Keys stay out of the webview.
-2. **Webview.** `npm install pqckit` and use it like any browser app. Add `'wasm-unsafe-eval'` to the CSP in `tauri.conf.json`.
+2. **Webview.** `npm install @pqckit/core` and use it like any browser app. Add `'wasm-unsafe-eval'` to the CSP in `tauri.conf.json`.
 
 Both produce the same formats. This works on Tauri's desktop and mobile targets because the Rust crate and the WebAssembly build are both platform-independent. See [examples/tauri](../examples/tauri).
 

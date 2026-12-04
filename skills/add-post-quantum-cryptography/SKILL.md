@@ -45,11 +45,11 @@ Read [references/algorithms.md](references/algorithms.md) if the user asks for a
 
 ### 2. Install pqckit
 
-The packages are not published to npm, PyPI, or crates.io yet. Check first (`npm view pqckit version`, `pip index versions pqckit`, `cargo search pqckit`). If not published, build from source as described in [references/integration.md](references/integration.md#install) and tell the user.
+The packages are not published to npm, PyPI, or crates.io yet. Check first (`npm view @pqckit/core version`, `pip index versions pqckit`, `cargo search pqckit`). If not published, build from source as described in [references/integration.md](references/integration.md#install) and tell the user.
 
 | Stack | Package |
 | --- | --- |
-| Node.js 18+, browsers, Next.js, React, Vue, Svelte, Vite, Electron, Tauri webview | `pqckit` (npm) |
+| Node.js 18+, browsers, Next.js, React, Vue, Svelte, Vite, Electron, Tauri webview | `@pqckit/core` (npm) |
 | Python 3.9+ (FastAPI, Django, Flask, scripts) | `pqckit` (PyPI) |
 | Rust, Tauri commands | `pqckit` (crates.io) |
 | iOS, macOS (Swift) | `packages/swift` (SwiftPM + XCFramework) |
@@ -86,7 +86,7 @@ The standard client-to-server pattern:
 Core API (JavaScript is async; Python, Rust, Swift, Kotlin are synchronous):
 
 ```ts
-import { PQC, PQCError } from "pqckit";
+import { PQC, PQCError } from "@pqckit/core";
 const { publicKey, privateKey } = await PQC.generateKeyPair();
 const ct = await PQC.encrypt("secret", publicKey, { context: "app/v1" });   // "pqct_..."
 const pt = await PQC.decrypt(ct, privateKey, { context: "app/v1" });
@@ -128,7 +128,7 @@ State what is now protected, with which algorithm, where keys live, what the use
 
 - **Next.js / Vercel**: route handlers using pqckit need `export const runtime = "nodejs"` (the Edge runtime cannot compile WebAssembly from bytes). Keep private-key modules `import "server-only"`.
 - **Content Security Policy**: browsers and Tauri webviews need `'wasm-unsafe-eval'` in `script-src`, or pqckit fails with `UNSUPPORTED_ENVIRONMENT`.
-- **Bundle size**: the JavaScript package is about 200 KB gzipped. In browsers, load it lazily: `const { PQC } = await import("pqckit")`.
+- **Bundle size**: the JavaScript package is about 200 KB gzipped. In browsers, load it lazily: `const { PQC } = await import("@pqckit/core")`.
 - **Mobile**: call Swift and Kotlin APIs off the main thread. The Secure Enclave and Android Keystore do not support post-quantum keys; store pqckit private keys in the Keychain, or encrypt them with a Keystore AES key.
 - **Sizes**: an ML-KEM-768 public key is 1592 characters, ciphertexts add about 1.1 KB, ML-DSA-65 signatures are 3309 bytes (4412 characters). Check column sizes, header limits, and cookie limits (4 KB) before storing them there.
 - **Python async**: pqckit calls are CPU-bound and synchronous. In FastAPI, use plain `def` endpoints or `run_in_threadpool` for heavy work.

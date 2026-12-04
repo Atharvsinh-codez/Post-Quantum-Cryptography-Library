@@ -8,7 +8,7 @@ No `next.config` changes are needed. Every route that uses pqckit must run on th
 
 ```ts
 import "server-only";
-import { PQC } from "pqckit";
+import { PQC } from "@pqckit/core";
 
 export const MESSAGE_CONTEXT = "myapp/messages/v1";
 
@@ -59,7 +59,7 @@ export async function GET() {
 ## `app/api/messages/route.ts`
 
 ```ts
-import { PQC, PQCError } from "pqckit";
+import { PQC, PQCError } from "@pqckit/core";
 import { MESSAGE_CONTEXT, serverKeys } from "@/lib/pqc-keys";
 
 export const runtime = "nodejs";
@@ -94,7 +94,7 @@ export function SecureForm() {
   const [status, setStatus] = useState("");
 
   async function send(text: string) {
-    const { PQC } = await import("pqckit"); // lazy: keeps the WebAssembly out of the initial bundle
+    const { PQC } = await import("@pqckit/core"); // lazy: keeps the WebAssembly out of the initial bundle
     const keys = await (await fetch("/api/keys")).json();
     const ciphertext = await PQC.encryptJSON({ text }, keys.encryptionKey, { context: MESSAGE_CONTEXT });
     const response = await fetch("/api/messages", {
@@ -123,7 +123,7 @@ To pin the key, ship the server's public encryption key or its fingerprint as `N
 
 ```ts
 "use server";
-import { PQC } from "pqckit";
+import { PQC } from "@pqckit/core";
 import { serverKeys } from "@/lib/pqc-keys";
 
 export async function signDocument(text: string) {

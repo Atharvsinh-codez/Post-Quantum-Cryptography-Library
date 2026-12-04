@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { PQC } from "pqckit";
+import { PQC } from "@pqckit/core";
 import { signDocument } from "./actions";
 
 const MESSAGE_CONTEXT = "example/nextjs/messages";

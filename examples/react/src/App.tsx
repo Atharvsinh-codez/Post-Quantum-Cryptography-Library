@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { PQC, PQCError } from "pqckit";
+import { PQC, PQCError } from "@pqckit/core";
 import { useKeyPair } from "./usePQC";
 
 export function App() {

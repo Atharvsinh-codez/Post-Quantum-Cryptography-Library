@@ -39,7 +39,7 @@ The standards are final, but using them correctly still means choosing parameter
 
 | Binding | Package | Runs on | Status |
 | --- | --- | --- | --- |
-| JavaScript / TypeScript | `pqckit` (npm) | Node.js 18+, browsers, Next.js, React, Vue, Svelte, Electron, Tauri webviews, web workers | Beta. Tested in CI on Node 18-24; the browser build is exercised in Chromium through the examples. |
+| JavaScript / TypeScript | `@pqckit/core` (npm) | Node.js 18+, browsers, Next.js, React, Vue, Svelte, Electron, Tauri webviews, web workers | Beta. Tested in CI on Node 18-24; the browser build is exercised in Chromium through the examples. |
 | Python | `pqckit` (PyPI) | CPython 3.9+ on Linux, macOS, Windows; FastAPI, Django, Flask | Beta. Tested in CI on all three OSes. |
 | Rust | `pqckit` (crates.io) + `pqckit` CLI | Any Rust target with `std`, including Tauri | Beta. |
 | WebAssembly | inside the npm package | Any runtime with WebAssembly and `crypto.getRandomValues` | Beta. |
@@ -60,7 +60,7 @@ cd pqckit
 # JavaScript / TypeScript (needs Rust, the wasm32 target, and wasm-bindgen-cli 0.2.130)
 rustup target add wasm32-unknown-unknown
 cargo install wasm-bindgen-cli --version 0.2.130 --locked
-cd packages/javascript && npm ci && npm run build && npm pack   # then: npm install ./pqckit-0.1.0.tgz
+cd packages/javascript && npm ci && npm run build && npm pack   # then: npm install ./pqckit-core-0.1.0.tgz
 
 # Python (needs Rust)
 pip install maturin && pip install ./packages/python
@@ -74,10 +74,12 @@ cargo install --path packages/rust
 After the first release:
 
 ```sh
-npm install pqckit
+npm install @pqckit/core
 pip install pqckit
 cargo add pqckit
 ```
+
+The npm package is scoped (`@pqckit/core`) because npm reserves names that look similar to existing packages; Python and Rust use `pqckit`.
 
 Swift, Kotlin/Android, and C: see [packages/swift](packages/swift/README.md), [packages/kotlin](packages/kotlin/README.md), and [packages/ffi](packages/ffi/README.md).
 
@@ -86,7 +88,7 @@ Swift, Kotlin/Android, and C: see [packages/swift](packages/swift/README.md), [p
 ### JavaScript / TypeScript
 
 ```ts
-import { PQC } from "pqckit";
+import { PQC } from "@pqckit/core";
 
 // Encryption (ML-KEM-768)
 const keys = await PQC.generateKeyPair();

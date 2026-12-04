@@ -1,5 +1,5 @@
 {
-  "name": "pqckit",
+  "name": "@pqckit/core",
   "version": "0.1.0",
   "description": "Post-quantum cryptography for every project: ML-KEM, ML-DSA and SLH-DSA behind a simple, secure-by-default API. Works in Node.js and browsers.",
   "license": "Apache-2.0",

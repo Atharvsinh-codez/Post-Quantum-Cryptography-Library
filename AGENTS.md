@@ -14,7 +14,7 @@ pqckit is a post-quantum cryptography library: one Rust core (`core/`) and bindi
 | `core/tests/` | API tests, NIST ACVP vectors (`tests/vectors/*.json`), bindings tests |
 | `packages/rust/` | `pqckit` crate: `PQC` facade and the `pqckit` CLI (`src/main.rs`) |
 | `packages/wasm/` | wasm-bindgen exports used by the JavaScript package |
-| `packages/javascript/` | npm package `pqckit` (TypeScript, tsup, embedded WebAssembly) |
+| `packages/javascript/` | npm package `@pqckit/core` (TypeScript, tsup, embedded WebAssembly) |
 | `packages/python/` | PyPI package `pqckit` (PyO3 + maturin); Python wrapper in `python/pqckit/__init__.py` |
 | `packages/ffi/` | C ABI (`include/pqckit.h`) and JNI exports (feature `jni`) |
 | `packages/swift/` | Swift package `PQCKit` over the C ABI |

@@ -4,7 +4,9 @@ Releases are published by [`.github/workflows/release.yml`](../.github/workflows
 
 ## One-time setup
 
-### npm (`pqckit`)
+### npm (`@pqckit/core`)
+
+The package lives in the npm organization `pqckit` (npm refused the unscoped name `pqckit` as too similar to `pdfkit`). Create the free organization once (npmjs.com > Add Organization > Unlimited public packages) and make sure the publishing account is an owner or a member of a team with write access. Granular tokens must include the `@pqckit` scope or the organization.
 
 npm trusted publishing (OIDC, no long-lived token) can only be configured on a package that already exists, so the first version needs a token:
 
@@ -38,7 +40,7 @@ A pending publisher does not reserve the name; publish soon after creating it.
 2. Move the "Unreleased" notes in `CHANGELOG.md` under the new version.
 3. Optional dry run: Actions > Release > Run workflow with *dry_run* checked. It builds everything without publishing.
 4. Commit, then tag and push: `git tag v0.1.0 && git push origin v0.1.0`.
-5. Check the published packages: `npm view pqckit`, `pip install pqckit`, `cargo add pqckit` in a scratch project.
+5. Check the published packages: `npm view @pqckit/core`, `pip install pqckit`, `cargo add pqckit` in a scratch project.
 6. Update the README install section once the packages are live.
 
 Swift and Kotlin are not on a registry yet. Publishing them later means attaching a prebuilt `PQCKitFFI.xcframework.zip` to a GitHub release and using a SwiftPM `binaryTarget`, and an Android AAR on Maven Central.

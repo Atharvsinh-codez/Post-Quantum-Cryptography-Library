@@ -8,12 +8,12 @@ npm start          # terminal 1
 npm run client     # terminal 2
 ```
 
-`package.json` points at the local package (`file:../../packages/javascript`); build it first with `npm run build` in `packages/javascript`. In your own project use `npm install pqckit`.
+`package.json` points at the local package (`file:../../packages/javascript`); build it first with `npm run build` in `packages/javascript`. In your own project use `npm install @pqckit/core`.
 
 For production, generate keys once and pass them in through your secret manager:
 
 ```sh
-node -e "import('pqckit').then(async ({ PQC }) => { const e = await PQC.generateKeyPair(); const s = await PQC.generateSigningKeyPair(); console.log('PQC_ENCRYPTION_KEY=' + e.privateKey + '\nPQC_SIGNING_KEY=' + s.privateKey) })"
+node -e "import('@pqckit/core').then(async ({ PQC }) => { const e = await PQC.generateKeyPair(); const s = await PQC.generateSigningKeyPair(); console.log('PQC_ENCRYPTION_KEY=' + e.privateKey + '\nPQC_SIGNING_KEY=' + s.privateKey) })"
 PQC_ENCRYPTION_KEY=pqsk_... PQC_SIGNING_KEY=pqsk_... npm start
 ```
 

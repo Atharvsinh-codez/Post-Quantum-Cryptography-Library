@@ -14,7 +14,7 @@ npm run tauri android dev  # after `npm run tauri android init`
 npm run tauri ios dev      # after `npm run tauri ios init` (macOS)
 ```
 
-`package.json` and `src-tauri/Cargo.toml` point at the local packages; in your app use `npm install pqckit` and `pqckit = "0.1"`. Linux needs the [Tauri system dependencies](https://tauri.app/start/prerequisites/).
+`package.json` and `src-tauri/Cargo.toml` point at the local packages; in your app use `npm install @pqckit/core` and `pqckit = "0.1"`. Linux needs the [Tauri system dependencies](https://tauri.app/start/prerequisites/).
 
 Notes:
 
