@@ -1,0 +1,94 @@
+# rlm.txt: pqckit reference for language models
+# Dense, line-oriented facts for retrieval. One fact per line. Format: key: value
+# Human docs: README.md, docs/. Short paste-able context: context.txt. Index: llms.txt.
+
+project: pqckit
+repo: https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library
+license: Apache-2.0
+version: 0.1.0
+maturity: beta, pre-release, not independently audited, not FIPS 140 validated
+core: Rust crate pqckit-core (core/)
+primitives.source: RustCrypto (ml-dsa 0.1, slh-dsa 0.2, aes-gcm, hkdf, sha2) and hpke 0.15 (ML-KEM via ml-kem 0.3, X-Wing, X25519 via x25519-dalek)
+randomness: OS via getrandom; crypto.getRandomValues in WebAssembly; failure -> RANDOM_FAILURE
+
+binding.javascript: npm pqckit; packages/javascript; WebAssembly embedded as base64; ESM+CJS; node and browser entries; async API
+binding.python: PyPI pqckit; packages/python; PyO3 abi3 py39; sync API; releases GIL
+binding.rust: crates.io pqckit; packages/rust; PQC facade + CLI binary pqckit
+binding.c: packages/ffi; header packages/ffi/include/pqckit.h; functions pqc_*; free with pqc_buffer_free
+binding.swift: packages/swift; SwiftPM product PQCKit; XCFramework via scripts/build-xcframework.sh
+binding.kotlin: packages/kotlin; io.github.pqckit.PQC; JNI from pqckit-ffi feature jni; Android via cargo ndk
+platform.supported: Node.js 18+, browsers, Next.js (Node runtime), Vite/webpack/Turbopack, Electron, Tauri 2, Python 3.9+, Rust, iOS 13+, macOS 11+, Android, JVM 17+, C/C++
+platform.unsupported: React Native Hermes (no WebAssembly), Vercel Edge, Cloudflare Workers
+platform.untested: Deno, Bun, web workers, Electron, Flutter (via C ABI)
+
+default.encryption: ML-KEM-768
+default.signature: ML-DSA-65
+algorithm.encryption: ML-KEM-768 (id 0x01, FIPS 203, cat 3), ML-KEM-1024 (0x02, cat 5), X-Wing (0x10, hybrid X25519+ML-KEM-768, IETF draft)
+algorithm.signature: ML-DSA-44 (0x21, cat 2), ML-DSA-65 (0x22, cat 3), ML-DSA-87 (0x23, cat 5), SLH-DSA-SHA2-{128s,128f,192s,192f,256s,256f} (0x40-0x45), SLH-DSA-SHAKE-{...} (0x48-0x4d)
+algorithm.symmetric: AES-256-GCM, HKDF-SHA256, SHA-256
+encryption.construction: HPKE base mode RFC 9180; KEM ids 0x0041/0x0042/0x647a; KDF HKDF-SHA256; AEAD AES-256-GCM; info "pqckit/v1/encrypt\0"+context; 64 KiB chunks; AAD 0x00 intermediate, 0x01 final
+signature.mode: pure (not pre-hash), hedged randomized, context <= 255 bytes
+
+format.public_key: "pqpk_" + base64url("PQK" | 0x01 | 0x01 | alg id | raw)
+format.private_key: "pqsk_" + base64url("PQK" | 0x01 | 0x02 | alg id | raw seed or FIPS 205 sk)
+format.ciphertext: binary "PQC" | 0x01 | alg id | KEM ciphertext | sealed chunks; text "pqct_" + base64url
+format.symmetric: "PQS" | 0x01 | 12-byte nonce | AES-GCM ciphertext+tag
+format.signature: raw FIPS 204/205 bytes; text form base64url without padding
+format.fingerprint: lowercase hex SHA-256 of public key binary container
+
+size.ml-kem-768: public 1184 B (1592 chars text), private 64 B seed (99 chars text), KEM ct 1088 B, encrypt overhead 1093 B + 16 B per 64 KiB chunk (empty message 1109 B)
+size.ml-kem-1024: public 1568 B, KEM ct 1568 B
+size.x-wing: public 1216 B, private 32 B, KEM ct 1120 B
+size.ml-dsa-65: public 1952 B (2616 chars text), private 32 B seed (56 chars text), signature 3309 B (4412 chars)
+size.ml-dsa-44: signature 2420 B
+size.ml-dsa-87: signature 4627 B
+size.slh-dsa-sha2-128s: public 32 B, signature 7856 B, sign about 150 ms native
+
+api.js.generateKeyPair: (options?: { algorithm? }) => Promise<{ publicKey, privateKey }>
+api.js.generateSigningKeyPair: (options?: { algorithm? }) => Promise<{ publicKey, privateKey }>
+api.js.encrypt: (data, publicKey, { context? }) => Promise<string pqct_>
+api.js.decrypt: (ciphertext, privateKey, { context? }) => Promise<string>
+api.js.encryptBytes: (data, publicKey, { context? }) => Promise<Uint8Array>
+api.js.decryptBytes: (ciphertext, privateKey, { context? }) => Promise<Uint8Array>
+api.js.encryptJSON: (value, publicKey, { context? }) => Promise<string>
+api.js.decryptJSON: <T>(ciphertext, privateKey, { context? }) => Promise<T>
+api.js.encryptFile: (source, destination, publicKey, { context? }) => Promise<void>  (Node only)
+api.js.decryptFile: (source, destination, privateKey, { context? }) => Promise<void>  (Node only)
+api.js.encryptStream: (publicKey, { context? }) => TransformStream<Data, Uint8Array>
+api.js.decryptStream: (privateKey, { context? }) => TransformStream<Data, Uint8Array>
+api.js.sign: (message, privateKey, { context? }) => Promise<string base64url>
+api.js.signBytes: (message, privateKey, { context? }) => Promise<Uint8Array>
+api.js.verify: (message, signature, publicKey, { context? }) => Promise<boolean>
+api.js.encapsulate: (publicKey) => Promise<{ sharedSecret: Uint8Array(32), ciphertext: Uint8Array }>
+api.js.decapsulate: (ciphertext, privateKey) => Promise<Uint8Array>
+api.js.deriveKey: (secret, { info, salt?, length? = 32 }) => Promise<Uint8Array>
+api.js.symmetricEncrypt: (data, key32, { aad? }) => Promise<Uint8Array>
+api.js.symmetricDecrypt: (ciphertext, key32, { aad? }) => Promise<Uint8Array>
+api.js.exportKey: (key, "text"|"bytes"|"raw") => Promise<string|Uint8Array>
+api.js.importKey: (data, { format?, type?, algorithm? }) => Promise<string>
+api.js.getPublicKey: (privateKey) => Promise<string>
+api.js.inspectKey: (key) => Promise<{ type, algorithm, usage, fingerprint }>
+api.js.randomBytes: (length) => Promise<Uint8Array>
+api.js.algorithms: () => Promise<AlgorithmInfo[]>
+api.js.ready: () => Promise<void>
+api.python: same operations in snake_case, synchronous; generate_key_pair returns (public_key, private_key); encapsulate returns (shared_secret, ciphertext); context= keyword
+api.rust: PQC::{generate_key_pair, generate_key_pair_with, generate_signing_key_pair, generate_signing_key_pair_with, encrypt, decrypt, encrypt_bytes, decrypt_bytes, encrypt_json, decrypt_json, encrypt_file, decrypt_file, sign, sign_bytes, verify, encapsulate, decapsulate, import_public_key, import_private_key}; context variants at crate root
+api.cli: pqckit keygen|encrypt|decrypt|sign|verify|inspect|algorithms
+
+error.codes: UNSUPPORTED_ALGORITHM, INVALID_KEY, WRONG_KEY_TYPE, INVALID_CIPHERTEXT, UNSUPPORTED_VERSION, DECRYPTION_FAILED, INVALID_INPUT, RANDOM_FAILURE, IO_ERROR
+error.js_only: UNSUPPORTED_ENVIRONMENT
+error.c_only: PQC_ERR_NULL_POINTER (10), PQC_ERR_INTERNAL (11)
+error.verify: verify returns false for bad signatures; throws only for unusable keys or wrong key type
+error.decapsulate: modified KEM ciphertext yields a different secret (implicit rejection), not an error
+
+security.provides: confidentiality (post-quantum), integrity, signature unforgeability, context domain separation, no secrets in errors
+security.not_provided: sender authentication in encrypt, forward secrecy in encrypt, replay protection, length hiding, TLS
+security.memory: Rust core zeroizes secrets; JS/Python/Kotlin/Swift runtimes cannot wipe strings
+guidance.keys: private keys server-side or native; env vars or secret manager; pin public keys by fingerprint
+guidance.tls: enable X25519MLKEM768 in TLS; pqckit complements TLS for data at rest, end-to-end, signatures
+guidance.nextjs: Node.js runtime; server-only module for keys; no NEXT_PUBLIC_ private keys
+guidance.csp: script-src needs 'wasm-unsafe-eval'
+guidance.react_native: native module over Swift and Kotlin bindings
+
+tests: NIST ACVP vectors (ML-KEM keygen, ML-DSA keygen+sigver, SLH-DSA keygen+sigver); interop with @noble/post-quantum; cross-language JS/Python/Rust CLI; C, Kotlin, Swift suites; framework examples in CI
+skill: skills/add-post-quantum-cryptography (name: Add-Post-Quantum-Cryptography)

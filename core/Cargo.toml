@@ -10,6 +10,8 @@ authors.workspace = true
 keywords.workspace = true
 categories.workspace = true
 readme = "README.md"
+# The NIST vector tests read files from the repository and only run there.
+include = ["src/**/*.rs", "README.md"]
 
 [dependencies]
 hpke = { version = "0.15.2", default-features = false, features = ["alloc", "getrandom", "mlkem", "x25519", "aes", "hkdfsha2"] }

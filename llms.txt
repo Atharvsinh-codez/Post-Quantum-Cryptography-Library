@@ -1,0 +1,56 @@
+# pqckit
+
+> pqckit is an open-source (Apache-2.0) post-quantum cryptography library with one simple API in JavaScript/TypeScript, Python, Rust, Swift, Kotlin, and C. It provides encryption (ML-KEM-768 by default, FIPS 203, via HPKE RFC 9180 with AES-256-GCM), signatures (ML-DSA-65 by default, FIPS 204; SLH-DSA, FIPS 205), key establishment (encapsulate/decapsulate, replacing ECDH), and symmetric helpers. Keys, ciphertexts, and signatures are strings that work across all bindings. Version 0.1.0, not independently audited.
+
+Key facts for code generation:
+
+- Install: `npm install pqckit`, `pip install pqckit`, `cargo add pqckit` (until the first release, build from source; see the README).
+- JavaScript (all methods async): `import { PQC } from "pqckit"`; `const { publicKey, privateKey } = await PQC.generateKeyPair()`; `await PQC.encrypt(data, publicKey)` returns a `"pqct_..."` string; `await PQC.decrypt(ciphertext, privateKey)`; `await PQC.generateSigningKeyPair()`; `await PQC.sign(message, privateKey)` returns base64url; `await PQC.verify(message, signature, publicKey)` returns boolean.
+- Python (synchronous): `from pqckit import PQC`; `public_key, private_key = PQC.generate_key_pair()`; `PQC.encrypt(data, public_key)`; `PQC.decrypt(ciphertext, private_key)`; `PQC.sign(message, private_key)`; `PQC.verify(message, signature, public_key)`.
+- Rust: `use pqckit::PQC; let keys = PQC::generate_key_pair()?; PQC::encrypt("text", &keys.public_key)?; PQC::decrypt(&ct, &keys.private_key)?`.
+- Public keys start with `pqpk_`, private keys with `pqsk_`, text ciphertexts with `pqct_`. Keys determine the algorithm; operations take no algorithm argument.
+- Optional `context` (JS `{ context }`, Python `context=`) binds a ciphertext or signature to a purpose; the same value is required to decrypt or verify.
+- Errors: `PQCError` with `.code` in `UNSUPPORTED_ALGORITHM, INVALID_KEY, WRONG_KEY_TYPE, INVALID_CIPHERTEXT, UNSUPPORTED_VERSION, DECRYPTION_FAILED, INVALID_INPUT, RANDOM_FAILURE, IO_ERROR` (JS also `UNSUPPORTED_ENVIRONMENT`).
+- `encrypt` does not authenticate the sender and has no forward secrecy; sign as well when the sender matters. pqckit does not replace TLS.
+- Not supported: React Native Hermes (use Swift/Kotlin bindings), Vercel Edge / Cloudflare Workers (use Node.js runtime).
+
+## Docs
+
+- [README](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/README.md): overview, maturity, install, quick starts
+- [API reference](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/api.md): every operation with JavaScript and Python signatures, errors, names in each language
+- [Algorithms](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/algorithms.md): parameter sets, sizes, how to choose
+- [Formats](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/formats.md): byte layouts of keys, ciphertexts, signatures
+- [Platforms](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/platforms.md): Node.js, browsers, Next.js, Tauri, iOS, Android, React Native, Flutter, edge runtimes
+- [Security](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/security.md): guarantees, non-goals, limitations
+- [Key management](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/key-management.md): storing and rotating keys
+
+## Migration
+
+- [Overview](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/migration/README.md): what to migrate first, inventory, rollout
+- [From RSA](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/migration/rsa.md)
+- [From ECDH / X25519](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/migration/ecdh.md)
+- [From ECDSA / EdDSA](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/migration/ecdsa-eddsa.md)
+- [TLS vs. application-layer encryption, post-quantum TLS](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/migration/tls.md)
+
+## Examples
+
+- [Next.js](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/tree/main/examples/nextjs)
+- [React](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/tree/main/examples/react)
+- [Express](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/tree/main/examples/express)
+- [FastAPI](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/tree/main/examples/fastapi), [Flask](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/tree/main/examples/flask), [Django](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/tree/main/examples/django)
+- [Tauri](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/tree/main/examples/tauri)
+
+## Bindings
+
+- [JavaScript / TypeScript](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/packages/javascript/README.md)
+- [Python](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/packages/python/README.md)
+- [Rust and CLI](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/packages/rust/README.md)
+- [Swift (iOS, macOS)](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/packages/swift/README.md)
+- [Kotlin (Android, JVM)](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/packages/kotlin/README.md)
+- [C ABI](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/packages/ffi/README.md)
+
+## Optional
+
+- [Full documentation in one file](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/llms-full.txt)
+- [Agent skill: Add-Post-Quantum-Cryptography](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/tree/main/skills/add-post-quantum-cryptography)
+- [AGENTS.md](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/AGENTS.md): contributing to this repository

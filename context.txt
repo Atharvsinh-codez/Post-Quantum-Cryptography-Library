@@ -1,0 +1,57 @@
+pqckit context (paste into an AI assistant when adding post-quantum cryptography to a project)
+
+WHAT
+pqckit: post-quantum encryption and signatures with one API in JavaScript/TypeScript, Python, Rust, Swift, Kotlin, C.
+Repo: https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library  License: Apache-2.0  Version: 0.1.0 (not audited)
+Defaults: encryption ML-KEM-768 (FIPS 203) + HPKE (RFC 9180) + AES-256-GCM; signatures ML-DSA-65 (FIPS 204).
+Options: ML-KEM-1024, X-Wing (X25519+ML-KEM-768 hybrid), ML-DSA-44/87, SLH-DSA-{SHA2,SHAKE}-{128,192,256}{s,f}.
+
+INSTALL
+npm install pqckit | pip install pqckit | cargo add pqckit   (pre-release: build from source per README)
+Swift: packages/swift (SwiftPM + XCFramework). Kotlin/Android: packages/kotlin (+ cargo ndk). C: packages/ffi.
+
+JAVASCRIPT (async; Node 18+, browsers, Next.js, Tauri webview)
+import { PQC, PQCError } from "pqckit";
+const { publicKey, privateKey } = await PQC.generateKeyPair();          // { algorithm: "X-Wing" } for hybrid
+const ct = await PQC.encrypt("text or bytes", publicKey, { context: "app/v1" });  // "pqct_..."
+const pt = await PQC.decrypt(ct, privateKey, { context: "app/v1" });
+await PQC.encryptJSON(obj, publicKey); await PQC.decryptJSON(ct, privateKey);
+await PQC.encryptBytes(u8, publicKey); await PQC.decryptBytes(ct, privateKey);
+await PQC.encryptFile(src, dst, publicKey); await PQC.decryptFile(src, dst, privateKey);   // Node only
+const s = await PQC.generateSigningKeyPair();
+const sig = await PQC.sign(msg, s.privateKey);   // base64url
+const ok = await PQC.verify(msg, sig, s.publicKey);   // boolean, false on mismatch
+const { sharedSecret, ciphertext } = await PQC.encapsulate(publicKey);   // replaces ECDH
+const secret = await PQC.decapsulate(ciphertext, privateKey);
+const key = await PQC.deriveKey(secret, { info: "app v1 session" });
+await PQC.symmetricEncrypt(data, key); await PQC.symmetricDecrypt(ct, key);
+await PQC.getPublicKey(privateKey); await PQC.inspectKey(key);   // { type, algorithm, usage, fingerprint }
+
+PYTHON (sync; 3.9+; FastAPI, Django, Flask)
+from pqckit import PQC, PQCError
+public_key, private_key = PQC.generate_key_pair()
+ct = PQC.encrypt("text", public_key, context="app/v1"); PQC.decrypt(ct, private_key, context="app/v1")
+PQC.encrypt_json / decrypt_json / encrypt_bytes / decrypt_bytes / encrypt_file / decrypt_file
+sp, ss = PQC.generate_signing_key_pair(); sig = PQC.sign(msg, ss); PQC.verify(msg, sig, sp)
+shared_secret, kem_ct = PQC.encapsulate(public_key); PQC.decapsulate(kem_ct, private_key)
+
+RUST
+use pqckit::PQC; let k = PQC::generate_key_pair()?; let ct = PQC::encrypt("hi", &k.public_key)?; PQC::decrypt(&ct, &k.private_key)?;
+Context variants at crate root: pqckit::encrypt(data, &pk, b"ctx"), pqckit::decrypt(&bytes, &sk, b"ctx"), pqckit::sign(msg, &sk, b"ctx").
+
+FORMATS
+Public key "pqpk_...", private key "pqsk_...", ciphertext "pqct_..." (or binary), signature base64url (or raw bytes). All interoperate across languages.
+Sizes (ML-KEM-768/ML-DSA-65): public enc key 1592 chars, private 99 chars, ciphertext overhead 1109 bytes, signature 3309 bytes (4412 chars).
+
+ERRORS
+PQCError.code: UNSUPPORTED_ALGORITHM INVALID_KEY WRONG_KEY_TYPE INVALID_CIPHERTEXT UNSUPPORTED_VERSION DECRYPTION_FAILED INVALID_INPUT RANDOM_FAILURE IO_ERROR (JS: UNSUPPORTED_ENVIRONMENT)
+Return only the code to clients; never log keys or plaintext.
+
+RULES FOR INTEGRATING
+- Private keys only on the server or in native code; load from env/secret manager; never NEXT_PUBLIC_*, never commit.
+- Pattern: server publishes public key -> client encrypts -> server decrypts. Sign responses that clients must trust.
+- Use a context string per purpose. Pin public keys by fingerprint.
+- encrypt() has no sender authentication and no forward secrecy; sign too / use fresh encapsulate per session.
+- Keep TLS; enable X25519MLKEM768 in TLS for transport. pqckit is for data at rest, end-to-end, signatures.
+- Next.js: Node.js runtime only (no Edge). CSP needs 'wasm-unsafe-eval'. React Native: use native Swift/Kotlin bindings.
+- Do not write your own crypto or mock crypto; call pqckit.
