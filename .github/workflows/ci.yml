@@ -186,3 +186,63 @@ jobs:
           curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
       - run: packages/swift/run-tests.sh
+
+  examples:
+    name: Framework examples
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            .
+            examples/tauri/src-tauri
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@${{ env.WASM_BINDGEN_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the JavaScript package
+        working-directory: packages/javascript
+        run: npm ci && npm run build
+      - name: Install the Python package and framework dependencies
+        run: |
+          python -m pip install maturin
+          maturin build --release -m packages/python/Cargo.toml -o wheels
+          python -m pip install pqckit --no-index --find-links wheels
+          python -m pip install fastapi httpx flask django pytest
+      - name: Express
+        working-directory: examples/express
+        run: |
+          npm install --no-audit --no-fund
+          PORT=3100 node server.mjs & sleep 2
+          SERVER_URL=http://localhost:3100 node client.mjs
+      - name: Next.js
+        working-directory: examples/nextjs
+        run: npm install --no-audit --no-fund && npm run build
+      - name: React
+        working-directory: examples/react
+        run: npm install --no-audit --no-fund && npm run build
+      - name: FastAPI
+        working-directory: examples/fastapi
+        run: python -m pytest -q
+      - name: Flask
+        working-directory: examples/flask
+        run: python -m pytest -q
+      - name: Django
+        working-directory: examples/django
+        run: python manage.py test
+      - name: Tauri (frontend build and Rust command tests)
+        working-directory: examples/tauri
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libayatana-appindicator3-dev
+          npm install --no-audit --no-fund && npm run build
+          cd src-tauri && cargo test

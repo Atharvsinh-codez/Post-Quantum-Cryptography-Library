@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>pqckit + Tauri</title>
+  </head>
+  <body style="font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto">
+    <h1>pqckit with Tauri</h1>
+    <p>The webview encrypts with pqckit (WebAssembly). The Rust side decrypts and signs with the pqckit crate.</p>
+    <textarea id="message" rows="3" style="width: 100%">Hello from the webview</textarea>
+    <p><button id="run">Encrypt in webview, decrypt in Rust</button></p>
+    <pre id="log" style="white-space: pre-wrap"></pre>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

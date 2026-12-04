@@ -1,0 +1,2 @@
+pqckit
+django>=4.2
