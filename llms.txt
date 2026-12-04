@@ -16,41 +16,41 @@ Key facts for code generation:
 
 ## Docs
 
-- [README](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/README.md): overview, maturity, install, quick starts
-- [API reference](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/api.md): every operation with JavaScript and Python signatures, errors, names in each language
-- [Algorithms](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/algorithms.md): parameter sets, sizes, how to choose
-- [Formats](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/formats.md): byte layouts of keys, ciphertexts, signatures
-- [Platforms](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/platforms.md): Node.js, browsers, Next.js, Tauri, iOS, Android, React Native, Flutter, edge runtimes
-- [Security](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/security.md): guarantees, non-goals, limitations
-- [Key management](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/key-management.md): storing and rotating keys
+- [README](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/README.md): overview, maturity, install, quick starts
+- [API reference](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/docs/api.md): every operation with JavaScript and Python signatures, errors, names in each language
+- [Algorithms](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/docs/algorithms.md): parameter sets, sizes, how to choose
+- [Formats](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/docs/formats.md): byte layouts of keys, ciphertexts, signatures
+- [Platforms](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/docs/platforms.md): Node.js, browsers, Next.js, Tauri, iOS, Android, React Native, Flutter, edge runtimes
+- [Security](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/docs/security.md): guarantees, non-goals, limitations
+- [Key management](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/docs/key-management.md): storing and rotating keys
 
 ## Migration
 
-- [Overview](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/migration/README.md): what to migrate first, inventory, rollout
-- [From RSA](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/migration/rsa.md)
-- [From ECDH / X25519](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/migration/ecdh.md)
-- [From ECDSA / EdDSA](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/migration/ecdsa-eddsa.md)
-- [TLS vs. application-layer encryption, post-quantum TLS](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/migration/tls.md)
+- [Overview](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/docs/migration/README.md): what to migrate first, inventory, rollout
+- [From RSA](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/docs/migration/rsa.md)
+- [From ECDH / X25519](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/docs/migration/ecdh.md)
+- [From ECDSA / EdDSA](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/docs/migration/ecdsa-eddsa.md)
+- [TLS vs. application-layer encryption, post-quantum TLS](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/docs/migration/tls.md)
 
 ## Examples
 
-- [Next.js](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/tree/main/examples/nextjs)
-- [React](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/tree/main/examples/react)
-- [Express](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/tree/main/examples/express)
-- [FastAPI](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/tree/main/examples/fastapi), [Flask](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/tree/main/examples/flask), [Django](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/tree/main/examples/django)
-- [Tauri](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/tree/main/examples/tauri)
+- [Next.js](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/tree/main/examples/nextjs)
+- [React](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/tree/main/examples/react)
+- [Express](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/tree/main/examples/express)
+- [FastAPI](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/tree/main/examples/fastapi), [Flask](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/tree/main/examples/flask), [Django](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/tree/main/examples/django)
+- [Tauri](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/tree/main/examples/tauri)
 
 ## Bindings
 
-- [JavaScript / TypeScript](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/packages/javascript/README.md)
-- [Python](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/packages/python/README.md)
-- [Rust and CLI](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/packages/rust/README.md)
-- [Swift (iOS, macOS)](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/packages/swift/README.md)
-- [Kotlin (Android, JVM)](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/packages/kotlin/README.md)
-- [C ABI](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/packages/ffi/README.md)
+- [JavaScript / TypeScript](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/packages/javascript/README.md)
+- [Python](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/packages/python/README.md)
+- [Rust and CLI](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/packages/rust/README.md)
+- [Swift (iOS, macOS)](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/packages/swift/README.md)
+- [Kotlin (Android, JVM)](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/packages/kotlin/README.md)
+- [C ABI](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/packages/ffi/README.md)
 
 ## Optional
 
-- [Full documentation in one file](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/llms-full.txt)
-- [Agent skill: Add-Post-Quantum-Cryptography](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/tree/main/skills/add-post-quantum-cryptography)
-- [AGENTS.md](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/AGENTS.md): contributing to this repository
+- [Full documentation in one file](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/llms-full.txt)
+- [Agent skill: Add-Post-Quantum-Cryptography](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/tree/main/skills/add-post-quantum-cryptography)
+- [AGENTS.md](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/AGENTS.md): contributing to this repository

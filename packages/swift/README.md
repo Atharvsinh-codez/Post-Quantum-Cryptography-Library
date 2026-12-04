@@ -23,8 +23,8 @@ Errors are `PQCError` with a stable `code` (`DECRYPTION_FAILED`, `INVALID_KEY`, 
 1. On a Mac with Xcode and [rustup](https://rustup.rs):
 
    ```sh
-   git clone https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library
-   cd Post-Quantum-Cryptography-Library/packages/swift
+   git clone https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit
+   cd post-quantum-cryptography-kit/packages/swift
    scripts/build-xcframework.sh          # or PQCKIT_PLATFORMS=ios scripts/build-xcframework.sh
    ```
 

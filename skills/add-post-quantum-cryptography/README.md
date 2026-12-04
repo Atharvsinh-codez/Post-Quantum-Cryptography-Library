@@ -22,7 +22,7 @@ add-post-quantum-cryptography/
 Every tool below reads the same folder; you only copy it to a different place. Start from a clone of this repository:
 
 ```sh
-git clone --depth 1 https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library /tmp/pqckit
+git clone --depth 1 https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit /tmp/pqckit
 SKILL=/tmp/pqckit/skills/add-post-quantum-cryptography
 ```
 

@@ -5,11 +5,11 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library.git",
+    "url": "git+https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit.git",
     "directory": "packages/javascript"
   },
-  "homepage": "https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library#readme",
-  "bugs": "https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/issues",
+  "homepage": "https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit#readme",
+  "bugs": "https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/issues",
   "keywords": [
     "post-quantum",
     "pqc",

@@ -54,7 +54,7 @@ Not supported yet: React Native's Hermes engine (no WebAssembly; use the Swift a
 Until the first release, build from source:
 
 ```sh
-git clone https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library pqckit
+git clone https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit pqckit
 cd pqckit
 
 # JavaScript / TypeScript (needs Rust, the wasm32 target, and wasm-bindgen-cli 0.2.130)
@@ -66,7 +66,7 @@ cd packages/javascript && npm ci && npm run build && npm pack   # then: npm inst
 pip install maturin && pip install ./packages/python
 
 # Rust: add a path or git dependency
-#   pqckit = { git = "https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library" }
+#   pqckit = { git = "https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit" }
 # CLI
 cargo install --path packages/rust
 ```

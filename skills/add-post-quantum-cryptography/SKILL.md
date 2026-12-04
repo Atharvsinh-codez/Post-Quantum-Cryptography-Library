@@ -8,7 +8,7 @@ license: Apache-2.0
 
 pqckit is an open-source library with one API in JavaScript/TypeScript, Python, Rust, Swift, Kotlin, and C. Keys, ciphertexts, and signatures are strings that interoperate across all of them.
 
-- Repository: https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library
+- Repository: https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit
 - Status: 0.1.0 pre-release, **not independently audited**. Say this to the user; do not describe pqckit as audited, certified, or FIPS-validated.
 - Defaults: encryption ML-KEM-768 (FIPS 203) in HPKE (RFC 9180) with AES-256-GCM; signatures ML-DSA-65 (FIPS 204).
 

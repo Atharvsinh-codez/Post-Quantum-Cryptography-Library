@@ -44,6 +44,10 @@ CI runs everything on Linux, macOS, and Windows, plus Android, iOS, and the exam
 - Update [CHANGELOG.md](CHANGELOG.md) under "Unreleased".
 - Use conventional commit messages (`feat(python): ...`, `fix(core): ...`, `docs: ...`).
 
+## Releases
+
+Maintainers: see [docs/releasing.md](docs/releasing.md).
+
 ## License
 
 By contributing you agree that your contributions are licensed under the Apache License 2.0.

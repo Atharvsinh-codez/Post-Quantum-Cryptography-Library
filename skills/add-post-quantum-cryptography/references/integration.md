@@ -7,7 +7,7 @@ Everything an agent needs to wire pqckit into a project. The full documentation 
 Check whether the packages are published (`npm view pqckit version`, `pip index versions pqckit`, `cargo search pqckit`). If they are, use the package manager. Until the first release they must be built from source:
 
 ```sh
-git clone https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library pqckit
+git clone https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit pqckit
 cd pqckit
 
 # JavaScript / TypeScript: needs Rust, the wasm32 target, and wasm-bindgen-cli 0.2.130
@@ -20,7 +20,7 @@ cd packages/javascript && npm ci && npm run build && npm pack
 pip install maturin && pip install /path/to/pqckit/packages/python
 
 # Rust (Cargo.toml)
-# pqckit = { git = "https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library" }
+# pqckit = { git = "https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit" }
 
 # CLI (key generation, encrypting files from scripts)
 cargo install --path packages/rust

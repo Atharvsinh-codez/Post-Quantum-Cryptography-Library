@@ -39,6 +39,6 @@ pqckit inspect alice.pub
 pqckit algorithms
 ```
 
-Documentation: <https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library>. Version 0.1.0 has not been independently audited; see `docs/security.md`.
+Documentation: <https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit>. Version 0.1.0 has not been independently audited; see `docs/security.md`.
 
 License: Apache-2.0.

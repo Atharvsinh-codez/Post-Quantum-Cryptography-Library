@@ -40,11 +40,11 @@ Keys, ciphertexts, and signatures are strings that interoperate with the JavaScr
 
 Calls are synchronous. Encryption, decryption, signing, verification, and file operations release the GIL, so threads run them in parallel. In async frameworks (FastAPI, Starlette), use plain `def` endpoints or `await asyncio.to_thread(...)` for large payloads.
 
-Full reference: [docs/api.md](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/api.md). Framework examples (FastAPI, Django, Flask): [examples](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/tree/main/examples).
+Full reference: [docs/api.md](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/docs/api.md). Framework examples (FastAPI, Django, Flask): [examples](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/tree/main/examples).
 
 ## Security
 
-Version 0.1.0 has not been independently audited. See [docs/security.md](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/security.md).
+Version 0.1.0 has not been independently audited. See [docs/security.md](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/docs/security.md).
 
 ## Building from source
 

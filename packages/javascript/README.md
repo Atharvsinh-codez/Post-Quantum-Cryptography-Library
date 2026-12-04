@@ -41,7 +41,7 @@ const valid = await PQC.verify("message", signature, signer.publicKey);
 | `exportKey(key, "text" \| "bytes" \| "raw")` / `importKey(data, options)` | key formats |
 | `getPublicKey(privateKey)`, `inspectKey(key)`, `randomBytes(n)`, `algorithms()` | |
 
-All methods are async. Full reference: [docs/api.md](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/api.md).
+All methods are async. Full reference: [docs/api.md](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/docs/api.md).
 
 ## Platform notes
 
@@ -50,11 +50,11 @@ All methods are async. Full reference: [docs/api.md](https://github.com/Atharvsi
 - **Next.js.** Works in client and server code with the Node.js runtime. The Edge runtime is not supported yet.
 - **React Native.** Hermes has no WebAssembly; use the native Swift and Kotlin bindings.
 
-See [docs/platforms.md](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/platforms.md).
+See [docs/platforms.md](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/docs/platforms.md).
 
 ## Security
 
-Version 0.1.0 has not been independently audited. Read [docs/security.md](https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library/blob/main/docs/security.md) for the guarantees and limitations. JavaScript cannot wipe strings from memory; keep private keys on servers or in native code where you can.
+Version 0.1.0 has not been independently audited. Read [docs/security.md](https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit/blob/main/docs/security.md) for the guarantees and limitations. JavaScript cannot wipe strings from memory; keep private keys on servers or in native code where you can.
 
 ## Building from source
 

@@ -6,7 +6,7 @@ Keep private keys in the Rust process and expose commands; the webview only sees
 
 ```toml
 [dependencies]
-pqckit = "0.1"   # before the first release: { git = "https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library" }
+pqckit = "0.1"   # before the first release: { git = "https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit" }
 ```
 
 ## `src-tauri/src/lib.rs`

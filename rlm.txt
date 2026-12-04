@@ -3,7 +3,7 @@
 # Human docs: README.md, docs/. Short paste-able context: context.txt. Index: llms.txt.
 
 project: pqckit
-repo: https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library
+repo: https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit
 license: Apache-2.0
 version: 0.1.0
 maturity: beta, pre-release, not independently audited, not FIPS 140 validated
