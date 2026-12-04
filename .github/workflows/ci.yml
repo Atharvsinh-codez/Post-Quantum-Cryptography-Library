@@ -1,0 +1,185 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  WASM_BINDGEN_VERSION: 0.2.130
+
+jobs:
+  rust:
+    name: Rust (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Format
+        if: matrix.os == 'ubuntu-latest'
+        run: cargo fmt --all --check
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Clippy (JNI)
+        run: cargo clippy -p pqckit-ffi --features jni --all-targets -- -D warnings
+      - name: Test
+        run: cargo test --workspace --exclude pqckit-python
+
+  msrv:
+    name: Rust MSRV (1.87)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.87
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo check -p pqckit-core -p pqckit -p pqckit-ffi
+
+  javascript:
+    name: JavaScript (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [18, 20, 22, 24]
+    defaults:
+      run:
+        working-directory: packages/javascript
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@${{ env.WASM_BINDGEN_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm test
+      - name: Package contents
+        run: npm pack --dry-run
+
+  python:
+    name: Python ${{ matrix.python }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install maturin pytest
+      - run: maturin build --release -m packages/python/Cargo.toml -o wheels
+      - run: python -m pip install pqckit --no-index --find-links wheels
+      - run: python -m pytest packages/python/tests -q
+
+  interop:
+    name: Cross-language interoperability
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-bindgen@${{ env.WASM_BINDGEN_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install maturin
+      - run: maturin build --release -m packages/python/Cargo.toml -o wheels && python -m pip install pqckit --no-index --find-links wheels
+      - run: npm ci && npm run build
+        working-directory: packages/javascript
+      - run: cargo build --release -p pqckit
+      - run: tests/interop/run.sh
+
+  native:
+    name: C ABI, Kotlin/JNI, Android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android,i686-linux-android
+      - uses: Swatinem/rust-cache@v2
+      - name: C ABI tests
+        run: packages/ffi/tests/run.sh
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Kotlin/JNI tests (desktop JVM)
+        run: |
+          curl -fsSL -o kotlinc.zip https://github.com/JetBrains/kotlin/releases/download/v2.1.21/kotlin-compiler-2.1.21.zip
+          unzip -q kotlinc.zip -d "$RUNNER_TEMP"
+          KOTLINC="$RUNNER_TEMP/kotlinc/bin/kotlinc" packages/kotlin/run-tests.sh
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-ndk
+      - name: Android native libraries
+        run: |
+          cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 -t x86 -o "$RUNNER_TEMP/jniLibs" \
+            build -p pqckit-ffi --release --features jni
+          ls -R "$RUNNER_TEMP/jniLibs"
+
+  apple:
+    name: Swift (macOS) and iOS
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Swift tests against cargo build
+        run: packages/swift/run-tests.sh
+      - name: Build XCFramework
+        run: packages/swift/scripts/build-xcframework.sh
+      - name: Swift tests against XCFramework
+        working-directory: packages/swift
+        run: swift test
+      - name: Build for iOS Simulator
+        working-directory: packages/swift
+        run: xcodebuild build -scheme PQCKit -destination 'generic/platform=iOS Simulator' -quiet
+
+  swift-linux:
+    name: Swift (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust
+        run: |
+          apt-get update -q && apt-get install -yq curl
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - run: packages/swift/run-tests.sh
