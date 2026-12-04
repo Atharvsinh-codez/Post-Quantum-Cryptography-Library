@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = ["core"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+license = "Apache-2.0"
+repository = "https://github.com/Atharvsinh-codez/Post-Quantum-Cryptography-Library"
+authors = ["pqckit contributors"]
+keywords = ["post-quantum", "cryptography", "ml-kem", "ml-dsa", "slh-dsa"]
+categories = ["cryptography"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
