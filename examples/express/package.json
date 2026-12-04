@@ -1,0 +1,13 @@
+{
+  "name": "pqckit-example-express",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "client": "node client.mjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "pqckit": "file:../../packages/javascript"
+  }
+}

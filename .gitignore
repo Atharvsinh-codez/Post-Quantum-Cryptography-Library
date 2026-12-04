@@ -12,6 +12,8 @@ __pycache__/
 *.pyd
 .pytest_cache/
 .next/
+next-env.d.ts
+examples/**/package-lock.json
 .DS_Store
 packages/javascript/src/generated/
 packages/wasm/pkg/
