@@ -38,7 +38,7 @@ A pending publisher does not reserve the name; publish soon after creating it.
 
 1. Update the version in `Cargo.toml` (`[workspace.package]`), `packages/javascript/package.json`, and `packages/python/pyproject.toml`, plus the `pqckit-core` dependency version in `Cargo.toml` if it is pinned.
 2. Move the "Unreleased" notes in `CHANGELOG.md` under the new version.
-3. Optional dry run: Actions > Release > Run workflow with *dry_run* checked. It builds everything without publishing.
+3. Optional dry run: Actions > Release > Run workflow with *dry_run* checked. It builds everything without publishing. To release a single registry, run the workflow manually with *dry_run* unchecked and *target* set to `npm`, `pypi`, or `crates`.
 4. Commit, then tag and push: `git tag v0.1.0 && git push origin v0.1.0`.
 5. Check the published packages: `npm view @pqckit/core`, `pip install pqckit`, `cargo add pqckit` in a scratch project.
 6. Update the README install section once the packages are live.

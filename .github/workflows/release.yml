@@ -19,6 +19,11 @@ on:
         description: Build only, do not publish
         type: boolean
         default: true
+      target:
+        description: Registries to build and publish (tag pushes always do all)
+        type: choice
+        options: [all, npm, pypi, crates]
+        default: all
 
 permissions:
   contents: read
@@ -29,6 +34,7 @@ env:
 
 jobs:
   npm:
+    if: github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'npm'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -63,6 +69,7 @@ jobs:
 
   wheels:
     name: Wheels (${{ matrix.target }})
+    if: github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'pypi'
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
@@ -89,6 +96,7 @@ jobs:
           path: dist
 
   sdist:
+    if: github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'pypi'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -118,6 +126,7 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
 
   crates:
+    if: github.event_name == 'push' || inputs.target == 'all' || inputs.target == 'crates'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
