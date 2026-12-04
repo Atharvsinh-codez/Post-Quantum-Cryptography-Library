@@ -4,7 +4,9 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
-## [0.1.0] - not yet published
+## [0.1.0] - 2026-12-04
+
+Published to npm as `@pqckit/core` (npm refused the unscoped name `pqckit` as too similar to `pdfkit`). PyPI and crates.io releases are pending.
 
 First version.
 

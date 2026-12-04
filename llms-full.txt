@@ -21,7 +21,7 @@ const decrypted = await PQC.decrypt(encrypted, keys.privateKey);
 
 It uses the NIST standards ML-KEM (FIPS 203), ML-DSA (FIPS 204), and SLH-DSA (FIPS 205), with HPKE (RFC 9180), HKDF-SHA256, and AES-256-GCM. There are no algorithms to pick, no parameters to tune, and no nonces to manage. Keys, ciphertexts, and signatures are plain strings that work across every binding.
 
-> **Status: 0.1.0, pre-release.** pqckit has not had an independent security audit. The cryptographic primitives come from established open-source implementations (see [Under the hood](#under-the-hood)), and the test suite checks them against NIST test vectors, but you should read [docs/security.md](docs/security.md) before relying on it for production data. The packages are not on npm, PyPI, or crates.io yet; build from source until the first release.
+> **Status: 0.1.0, pre-release.** pqckit has not had an independent security audit. The cryptographic primitives come from established open-source implementations (see [Under the hood](#under-the-hood)), and the test suite checks them against NIST test vectors, but you should read [docs/security.md](docs/security.md) before relying on it for production data. The JavaScript package is on npm as [`@pqckit/core`](https://www.npmjs.com/package/@pqckit/core); the Python and Rust packages are not on PyPI or crates.io yet.
 
 ## Contents
 
@@ -60,13 +60,17 @@ Not supported yet: React Native's Hermes engine (no WebAssembly; use the Swift a
 
 ## Install
 
-Until the first release, build from source:
+```sh
+npm install @pqckit/core        # JavaScript / TypeScript: published on npm
+```
+
+The npm package is scoped (`@pqckit/core`) because npm reserves names that look similar to existing packages. Python (`pip install pqckit`) and Rust (`cargo add pqckit`) are not published yet; build them from source:
 
 ```sh
 git clone https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit pqckit
 cd pqckit
 
-# JavaScript / TypeScript (needs Rust, the wasm32 target, and wasm-bindgen-cli 0.2.130)
+# JavaScript / TypeScript from source (only needed for development; needs Rust, the wasm32 target, and wasm-bindgen-cli 0.2.130)
 rustup target add wasm32-unknown-unknown
 cargo install wasm-bindgen-cli --version 0.2.130 --locked
 cd packages/javascript && npm ci && npm run build && npm pack   # then: npm install ./pqckit-core-0.1.0.tgz
@@ -80,15 +84,12 @@ pip install maturin && pip install ./packages/python
 cargo install --path packages/rust
 ```
 
-After the first release:
+Once the Python and Rust packages are released:
 
 ```sh
-npm install @pqckit/core
 pip install pqckit
 cargo add pqckit
 ```
-
-The npm package is scoped (`@pqckit/core`) because npm reserves names that look similar to existing packages; Python and Rust use `pqckit`.
 
 Swift, Kotlin/Android, and C: see [packages/swift](packages/swift/README.md), [packages/kotlin](packages/kotlin/README.md), and [packages/ffi](packages/ffi/README.md).
 

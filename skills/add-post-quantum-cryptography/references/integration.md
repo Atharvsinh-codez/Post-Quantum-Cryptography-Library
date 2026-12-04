@@ -4,7 +4,7 @@ Everything an agent needs to wire pqckit into a project. The full documentation 
 
 ## Install
 
-Check whether the packages are published (`npm view @pqckit/core version`, `pip index versions pqckit`, `cargo search pqckit`). If they are, use the package manager. Until the first release they must be built from source:
+JavaScript/TypeScript: `npm install @pqckit/core` (published). Check whether the Python and Rust packages are published (`pip index versions pqckit`, `cargo search pqckit`); if they are, use the package manager. Until then, build them from source (the JavaScript steps below are only for developing pqckit itself):
 
 ```sh
 git clone https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit pqckit
