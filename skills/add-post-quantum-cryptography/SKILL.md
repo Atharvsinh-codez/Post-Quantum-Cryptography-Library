@@ -45,7 +45,7 @@ Read [references/algorithms.md](references/algorithms.md) if the user asks for a
 
 ### 2. Install pqckit
 
-JavaScript is published on npm as `@pqckit/core` (the unscoped name `pqckit` is not available on npm; never install it). Python and Rust may not be published yet: check with `pip index versions pqckit` and `cargo search pqckit`. If not published, build them from source as described in [references/integration.md](references/integration.md#install) and tell the user.
+JavaScript is published on npm as `@pqckit/core` (the unscoped name `pqckit` is not available on npm; never install it). Python is published on PyPI as `pqckit` (`pip install pqckit`). Rust may not be published yet: check with `cargo search pqckit`, and if it is missing, build it from source as described in [references/integration.md](references/integration.md#install) and tell the user.
 
 | Stack | Package |
 | --- | --- |

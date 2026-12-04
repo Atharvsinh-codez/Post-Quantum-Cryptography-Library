@@ -21,7 +21,7 @@ const decrypted = await PQC.decrypt(encrypted, keys.privateKey);
 
 It uses the NIST standards ML-KEM (FIPS 203), ML-DSA (FIPS 204), and SLH-DSA (FIPS 205), with HPKE (RFC 9180), HKDF-SHA256, and AES-256-GCM. There are no algorithms to pick, no parameters to tune, and no nonces to manage. Keys, ciphertexts, and signatures are plain strings that work across every binding.
 
-> **Status: 0.1.0, pre-release.** pqckit has not had an independent security audit. The cryptographic primitives come from established open-source implementations (see [Under the hood](#under-the-hood)), and the test suite checks them against NIST test vectors, but you should read [docs/security.md](docs/security.md) before relying on it for production data. The JavaScript package is on npm as [`@pqckit/core`](https://www.npmjs.com/package/@pqckit/core); the Python and Rust packages are not on PyPI or crates.io yet.
+> **Status: 0.1.0, pre-release.** pqckit has not had an independent security audit. The cryptographic primitives come from established open-source implementations (see [Under the hood](#under-the-hood)), and the test suite checks them against NIST test vectors, but you should read [docs/security.md](docs/security.md) before relying on it for production data. Published on npm as [`@pqckit/core`](https://www.npmjs.com/package/@pqckit/core) and on PyPI as [`pqckit`](https://pypi.org/project/pqckit/); the Rust crates are not on crates.io yet.
 
 ## Contents
 
@@ -61,10 +61,11 @@ Not supported yet: React Native's Hermes engine (no WebAssembly; use the Swift a
 ## Install
 
 ```sh
-npm install @pqckit/core        # JavaScript / TypeScript: published on npm
+npm install @pqckit/core        # JavaScript / TypeScript (npm)
+pip install pqckit              # Python 3.9+ (PyPI): wheels for Linux, macOS, Windows
 ```
 
-The npm package is scoped (`@pqckit/core`) because npm reserves names that look similar to existing packages. Python (`pip install pqckit`) and Rust (`cargo add pqckit`) are not published yet; build them from source:
+The npm package is scoped (`@pqckit/core`) because npm reserves names that look similar to existing packages. Rust (`cargo add pqckit`) is not on crates.io yet; build it, or any package, from source:
 
 ```sh
 git clone https://github.com/Atharvsinh-codez/post-quantum-cryptography-kit pqckit
@@ -75,7 +76,7 @@ rustup target add wasm32-unknown-unknown
 cargo install wasm-bindgen-cli --version 0.2.130 --locked
 cd packages/javascript && npm ci && npm run build && npm pack   # then: npm install ./pqckit-core-0.1.0.tgz
 
-# Python (needs Rust)
+# Python from source (needs Rust)
 pip install maturin && pip install ./packages/python
 
 # Rust: add a path or git dependency
@@ -84,12 +85,7 @@ pip install maturin && pip install ./packages/python
 cargo install --path packages/rust
 ```
 
-Once the Python and Rust packages are released:
-
-```sh
-pip install pqckit
-cargo add pqckit
-```
+Once the Rust crates are released: `cargo add pqckit`.
 
 Swift, Kotlin/Android, and C: see [packages/swift](packages/swift/README.md), [packages/kotlin](packages/kotlin/README.md), and [packages/ffi](packages/ffi/README.md).
 

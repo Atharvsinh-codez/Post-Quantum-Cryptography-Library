@@ -6,7 +6,7 @@ All notable changes are documented here. The format follows [Keep a Changelog](h
 
 ## [0.1.0] - 2026-12-04
 
-Published to npm as `@pqckit/core` (npm refused the unscoped name `pqckit` as too similar to `pdfkit`). PyPI and crates.io releases are pending.
+Published to npm as `@pqckit/core` (npm refused the unscoped name `pqckit` as too similar to `pdfkit`). Published to PyPI as `pqckit` (abi3 wheels for Python 3.9+ on Linux x86_64/aarch64, musl x86_64, macOS x86_64/arm64, Windows x64, plus an sdist). The crates.io release is pending.
 
 First version.
 

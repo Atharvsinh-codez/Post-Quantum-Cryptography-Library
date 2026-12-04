@@ -7,7 +7,7 @@ Defaults: encryption ML-KEM-768 (FIPS 203) + HPKE (RFC 9180) + AES-256-GCM; sign
 Options: ML-KEM-1024, X-Wing (X25519+ML-KEM-768 hybrid), ML-DSA-44/87, SLH-DSA-{SHA2,SHAKE}-{128,192,256}{s,f}.
 
 INSTALL
-npm install @pqckit/core | pip install pqckit | cargo add pqckit   (npm published; pip/cargo: build from source until released)
+npm install @pqckit/core | pip install pqckit | cargo add pqckit   (npm and PyPI published; cargo: build from source until released)
 Swift: packages/swift (SwiftPM + XCFramework). Kotlin/Android: packages/kotlin (+ cargo ndk). C: packages/ffi.
 
 JAVASCRIPT (async; Node 18+, browsers, Next.js, Tauri webview)
