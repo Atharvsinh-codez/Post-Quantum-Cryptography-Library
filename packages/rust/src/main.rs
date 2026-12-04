@@ -250,6 +250,10 @@ fn run() -> CliResult<ExitCode> {
         println!("{USAGE}");
         return Ok(ExitCode::from(2));
     };
+    if raw[1..].iter().any(|a| a == "--help" || a == "-h") {
+        println!("{USAGE}");
+        return Ok(ExitCode::SUCCESS);
+    }
     let args = Args::parse(&raw[1..])?;
     match command.as_str() {
         "keygen" => keygen(&args)?,
