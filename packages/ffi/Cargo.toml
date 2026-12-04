@@ -1,0 +1,22 @@
+[package]
+name = "pqckit-ffi"
+description = "C ABI and JNI bindings for pqckit (C, C++, Swift/iOS, Kotlin/Android, and any language with a C FFI)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+name = "pqckit"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[features]
+default = []
+# JNI exports for Android and the JVM (`io.github.pqckit.PQCNative`).
+jni = ["dep:jni"]
+
+[dependencies]
+pqckit-core = { workspace = true }
+jni = { version = "0.21.1", optional = true, default-features = false }

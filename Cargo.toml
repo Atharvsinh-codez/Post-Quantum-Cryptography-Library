@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["core", "packages/rust", "packages/wasm", "packages/python"]
+members = ["core", "packages/rust", "packages/wasm", "packages/python", "packages/ffi"]
 
 [workspace.package]
 version = "0.1.0"
