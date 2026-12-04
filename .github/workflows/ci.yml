@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   CARGO_TERM_COLOR: always
@@ -42,11 +42,11 @@ jobs:
         run: cargo test --workspace --exclude pqckit-python
 
   msrv:
-    name: Rust MSRV (1.87)
+    name: Rust MSRV (1.89)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@1.87
+      - uses: dtolnay/rust-toolchain@1.89
       - uses: Swatinem/rust-cache@v2
       - run: cargo check -p pqckit-core -p pqckit -p pqckit-ffi
 
@@ -86,7 +86,10 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        python: ["3.9", "3.13"]
+        python: ["3.10", "3.13"]
+        include:
+          - os: macos-latest
+            python: "3.9"
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -179,7 +182,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install Rust
         run: |
-          apt-get update -q && apt-get install -yq curl
+          apt-get update -q && apt-get install -yq curl gcc libc6-dev
           curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
       - run: packages/swift/run-tests.sh

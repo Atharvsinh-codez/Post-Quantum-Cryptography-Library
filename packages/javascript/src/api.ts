@@ -246,6 +246,12 @@ async function load(): Promise<void> {
         "On React Native use the native iOS/Android bindings instead.",
     );
   }
+  if (typeof globalThis.crypto?.getRandomValues !== "function") {
+    throw new PQCError(
+      "UNSUPPORTED_ENVIRONMENT",
+      "pqckit needs crypto.getRandomValues (Web Crypto), which this JavaScript runtime does not provide.",
+    );
+  }
   try {
     await init({ module_or_path: decodeBase64(WASM_BASE64) });
   } catch (cause) {

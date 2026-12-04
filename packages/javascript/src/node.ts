@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto";
+import { randomBytes, webcrypto } from "node:crypto";
 import { createReadStream, createWriteStream } from "node:fs";
 import { rename, unlink } from "node:fs/promises";
 import { Transform } from "node:stream";
@@ -6,6 +6,11 @@ import { pipeline } from "node:stream/promises";
 import { PQCError, createPQC, createStreamCipher, type ContextOptions } from "./api.js";
 
 export * from "./types.js";
+
+// Node.js 18 only exposes Web Crypto as a global behind a flag; the WebAssembly module needs it.
+if (typeof globalThis.crypto?.getRandomValues !== "function") {
+  Object.defineProperty(globalThis, "crypto", { value: webcrypto, configurable: true, writable: true });
+}
 
 async function transformFile(
   direction: "encrypt" | "decrypt",
