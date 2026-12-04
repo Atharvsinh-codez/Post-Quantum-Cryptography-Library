@@ -72,13 +72,7 @@ fn mldsa_validate_public<P: MlDsaParams>(raw: &[u8]) -> Result<()> {
 }
 
 fn mldsa_validate_private<P: MlDsaParams>(_alg: SignatureAlgorithm, raw: &[u8]) -> Result<()> {
-    if raw.len() == 32 {
-        Ok(())
-    } else {
-        Err(Error::InvalidKey(
-            "ML-DSA private key must be a 32-byte seed",
-        ))
-    }
+    mldsa_signing_key::<P>(raw).map(|_| ())
 }
 
 fn mldsa_sign<P: MlDsaParams>(
